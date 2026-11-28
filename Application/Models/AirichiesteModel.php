@@ -1576,6 +1576,8 @@ class AirichiesteModel extends GenericModel
 				include tpf("Elementi/AI/RAG/Intent/prompt_status.txt");
 				$promptStatus = ob_get_clean();
 				
+				$istruzioni.= "\n\n".$promptStatus;
+				
 				// prompt general
 				ob_start();
 				include tpf("Elementi/AI/RAG/prompt_general.txt");
