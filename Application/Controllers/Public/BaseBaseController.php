@@ -926,6 +926,9 @@ class BaseBaseController extends Controller
 						// Iscrizione alla newsletter
 						if (isset($_POST["newsletter"]) && IntegrazioninewsletterModel::integrazioneAttiva())
 						{
+							// Aggiungo il campo per il tracking della newsletter
+							$datiCliente["tracking"] = isset($_POST["tracking"]) ? 1 : 0;
+							
 							IntegrazioninewsletterModel::getModulo()->iscrivi(IntegrazioninewsletterModel::elaboraDati($datiCliente));
 							
 							// Inserisco il contatto
