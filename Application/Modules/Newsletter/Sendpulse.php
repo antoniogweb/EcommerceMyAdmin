@@ -68,10 +68,9 @@ class Sendpulse extends Newsletter
 			if ($this->params["riempi_company"])
 				$variables["company"] = $variables["name"];
 			
-			// if (trim($this->params["campo_tracking"]))
-			// {
-			// 	$variables[trim($this->params["campo_tracking"])] = $variables["name"];
-			// }
+			$campoTracking = trim($this->params["campo_tracking"] ?? "");
+			if ($campoTracking !== "")
+				$variables[$campoTracking] = !empty($valori["tracking"]) ? 1 : 0;
 			
 			$bookID = $this->params["codice_lista"];
 			$emails = array(
