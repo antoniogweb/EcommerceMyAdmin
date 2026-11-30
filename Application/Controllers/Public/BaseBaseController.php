@@ -880,6 +880,9 @@ class BaseBaseController extends Controller
 		if (v("attiva_tipi_azienda"))
 			$this->m('RegusersModel')->fields .= ",id_tipo_azienda";
 		
+		if (v("attiva_check_tracking_newsletter"))
+			$this->m('RegusersModel')->fields .= ",tracking";
+		
 		$this->setCondizioniDatiUtente(0);
 		
 		if (isset($_POST['updateAction']))

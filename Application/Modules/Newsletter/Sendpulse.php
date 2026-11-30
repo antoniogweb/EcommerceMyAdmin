@@ -68,6 +68,11 @@ class Sendpulse extends Newsletter
 			if ($this->params["riempi_company"])
 				$variables["company"] = $variables["name"];
 			
+			// if (trim($this->params["campo_tracking"]))
+			// {
+			// 	$variables[trim($this->params["campo_tracking"])] = $variables["name"];
+			// }
+			
 			$bookID = $this->params["codice_lista"];
 			$emails = array(
 				array(
@@ -100,7 +105,7 @@ class Sendpulse extends Newsletter
 	
 	public function gCampiForm()
 	{
-		return 'titolo,attivo,secret_1,secret_2,codice_lista,codice_fonte,riempi_company';
+		return 'titolo,attivo,secret_1,secret_2,codice_lista,codice_fonte,riempi_company,campo_tracking';
 	}
 	
 	public function isAttiva()
