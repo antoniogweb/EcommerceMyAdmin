@@ -318,7 +318,10 @@ class CombinazioniModel extends GenericModel {
 	public static function normalizzaCodice($codice)
 	{
 		$codice = trim($codice);
-		$codice = str_replace(["\t","\r","\n","/"], "", $codice);
+		
+		$arrayStripChars = !v("permetti_slash_in_codice") ? ["\t","\r","\n","/"] : ["\t","\r","\n"];
+		
+		$codice = str_replace($arrayStripChars, "", $codice);
 		
 		return $codice;
 	}
