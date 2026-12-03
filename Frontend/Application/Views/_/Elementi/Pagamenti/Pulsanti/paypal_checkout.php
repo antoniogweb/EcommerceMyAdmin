@@ -1,7 +1,9 @@
 <?php if (!defined('EG')) die('Direct access not allowed!'); ?>
 <div id="result-message"></div>
 <div id="paypal-button-container"></div>
-<script src="https://www.paypal.com/sdk/js?client-id=<?php echo $paypalClientId;?>&currency=EUR&buyer-country=<?php echo urlencode($ordine["nazione"]);?>&disable-funding=credit,mybank,card&enable-funding=paylater"></script>
+<div id="paypal-paylater-button-container"></div>
+<div id="paypal-paylater-notice" class="alert alert-info" hidden></div>
+<script src="https://www.paypal.com/sdk/js?client-id=<?php echo $paypalClientId;?>&currency=EUR&buyer-country=<?php echo urlencode($ordine["nazione"]);?>&components=buttons,funding-eligibility&disable-funding=credit,mybank,card&enable-funding=paylater"></script>
 
 <script>
 const paypalButtonConfig = {
@@ -75,6 +77,19 @@ const paypalButtonConfig = {
 };
 
 window.paypal.Buttons(paypalButtonConfig).render("#paypal-button-container");
+
+const payLaterButton = window.paypal.Buttons({
+  ...paypalButtonConfig,
+  fundingSource: window.paypal.FUNDING.PAYLATER,
+});
+
+if (payLaterButton.isEligible()) {
+  payLaterButton.render("#paypal-paylater-button-container");
+} else {
+  const payLaterNotice = document.getElementById("paypal-paylater-notice");
+  payLaterNotice.textContent = "<?php echo sanitizeJs(gtextPlain("Se il tuo account PayPal è idoneo, puoi scegliere Paga in 3 rate dopo aver effettuato l’accesso."));?>";
+  payLaterNotice.hidden = false;
+}
   
 // Example function to show a result to the user. Your site's UI library can be used instead.
 function resultMessage(message, result) {
