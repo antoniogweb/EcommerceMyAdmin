@@ -315,10 +315,16 @@ class CombinazioniModel extends GenericModel {
 		}
 	}
 	
+	public static function getNotAlloweCharsInCode()
+	{
+		return !v("permetti_slash_in_codice") ? ["\t","\r","\n","/"] : ["\t","\r","\n"];
+	}
+	
 	public static function normalizzaCodice($codice)
 	{
 		$codice = trim($codice);
-		$codice = str_replace(["\t","\r","\n","/"], "", $codice);
+		
+		$codice = str_replace(self::getNotAlloweCharsInCode(), "", $codice);
 		
 		return $codice;
 	}
@@ -774,12 +780,12 @@ class CombinazioniModel extends GenericModel {
 		if (count($res) > 0)
 		{
 			$aliasAttributi = $res[0]["combinazioni_alias"]["alias_attributi"];
-			$codice = str_replace("/","",$res[0]["combinazioni"]["codice"]);
+			$codice = $res[0]["combinazioni"]["codice"];
 			
 			if ($agiungiAlias && v("usa_alias_combinazione_in_url_prodotto") && $aliasAttributi)
 				$alias .= "-".$aliasAttributi;
 			
-			if (v("usa_codice_combinazione_in_url_prodotto") && $codice)
+			if (v("usa_codice_combinazione_in_url_prodotto") && $codice && strpbrk($codice, implode("", self::getNotAlloweCharsInCode())) === false)
 				$alias .= "-".strtolower($codice);
 		}
 		
