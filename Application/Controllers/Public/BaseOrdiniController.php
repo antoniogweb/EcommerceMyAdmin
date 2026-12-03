@@ -1821,6 +1821,9 @@ class BaseOrdiniController extends BaseController
 							// Iscrizione alla newsletter
 							if (isset($_POST["newsletter"]) && IntegrazioninewsletterModel::integrazioneAttiva())
 							{
+								// Aggiungo il campo per il tracking della newsletter
+								$ordine["tracking"] = isset($_POST["tracking"]) ? 1 : 0;
+								
 								IntegrazioninewsletterModel::getModulo()->iscrivi(IntegrazioninewsletterModel::elaboraDati(htmlentitydecodeDeep($ordine)));
 								
 								// Inserisco il contatto
@@ -1892,6 +1895,9 @@ class BaseOrdiniController extends BaseController
 		$logSubmit->write(LogModel::LOG_CHECKOUT, $data['notice'] ? LogModel::ERRORI_VALIDAZIONE : "");
 		
 		$this->m('OrdiniModel')->fields = OpzioniModel::stringaValori("CAMPI_FORM_CHECKOUT");
+		
+		if (v("attiva_check_tracking_newsletter"))
+			$this->m('OrdiniModel')->fields .= ",tracking";
 		
 		// Elenco corrieri
 		if (!v("scegli_il_corriere_dalla_categoria_dei_prodotti"))

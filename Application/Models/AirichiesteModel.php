@@ -1578,6 +1578,14 @@ class AirichiesteModel extends GenericModel
 				
 				$istruzioni.= "\n\n".$promptStatus;
 				
+				// prompt general
+				ob_start();
+				include tpf("Elementi/AI/RAG/prompt_general.txt");
+				$promptGeneral = ob_get_clean();
+				
+				if ($promptGeneral !== '')
+					$istruzioni.= "\n\n".$promptGeneral;
+				
 				// Se clarification restituisci la question secca
 				if ($intent === "translation")
 					return array($intent, $replyToTranslate, $istruzioni);
@@ -1723,6 +1731,14 @@ class AirichiesteModel extends GenericModel
 			
 			if ($promptRoutingScope !== '')
 				$istruzioni.= "\n\n".$promptRoutingScope;
+			
+			// prompt general
+			ob_start();
+			include tpf("Elementi/AI/RAG/prompt_general.txt");
+			$promptGeneral = ob_get_clean();
+			
+			if ($promptGeneral !== '')
+				$istruzioni.= "\n\n".$promptGeneral;
 			
 			$messaggi = $this->recuperaMessaggi(self::$idChat, v("numero_messaggi_storico_chat_da_riportare"), true);
 			

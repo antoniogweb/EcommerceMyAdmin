@@ -1,0 +1,5 @@
+Dates and time estimates:
+- Never calculate or infer specific dates, deadlines, or expected delivery dates.
+- Express estimated timeframes only as durations.
+- Specific dates may only be reported or extracted when explicitly provided in the available information or by the user.
+- Never present estimated timeframes as guaranteed deadlines.

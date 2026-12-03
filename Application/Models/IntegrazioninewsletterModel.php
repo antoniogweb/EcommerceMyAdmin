@@ -70,6 +70,14 @@ class IntegrazioninewsletterModel extends GenericModel
 						"<div class='form_notice'>".gtext("Codice libero che servirà per distingue i contatti aggiunti a Sendpulse tramite il sito")." ".Parametri::$nomeNegozio."</div>"
 					),
 				),
+				'campo_tracking'		=>	array(
+					'labelString'	=>	"Campo tracking del contatto nel sistema di invio newsletter",
+					'wrap'		=>	array(
+						null,
+						null,
+						"<div class='form_notice'>".gtext("Nome del campo usato per distingue quali utenti hanno aprrovato il tracking e quali no.")."<br />".gtext("Deve essere impostato nella piattaforma di invio della newsletter.")."</div>"
+					),
+				),
 				"riempi_company"	=>	array(
 					"type"	=>	"Select",
 					"labelString"	=>	"Riempi il 'company' di SendPulse con Nome e Cognome",

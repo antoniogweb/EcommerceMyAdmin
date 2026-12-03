@@ -32,7 +32,7 @@
 <script src="<?php echo F::assertPath('/admin/Frontend/Public/Js/Minified/promozioni.min.js');?>"></script>
 <?php } ?>
 
-<?php if ($this->controller == "assistentevirtuale" || VariabiliModel::mostraAssistenteFrontend()) {
+<?php if (!isset($skipAssistenteVirtuale) && ($this->controller == "assistentevirtuale" || VariabiliModel::mostraAssistenteFrontend())) {
 	$randomAssistente = $this->controller == "assistentevirtuale" ? true : false;
 ?>
 <script src="<?php echo F::assertPath('/admin/Frontend/Public/Js/Minified/assistente_virtuale.min.js');?>"></script>

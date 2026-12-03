@@ -107,7 +107,7 @@
 			</div>
 		</aside>
 		
-		<?php $skipUikitIcons = true; include(tpf("/Elementi/footer_js_cms.php"));?>
+		<?php $skipUikitIcons = true; $skipAssistenteVirtuale = true; include(tpf("/Elementi/footer_js_cms.php"));?>
 		<script src="<?php echo F::assertPath('/admin/Public/Js/functions.layout.js');?>"></script>
 		<script src="<?php echo F::assertPath('/admin/Frontend/Public/Js/modal.js');?>"></script>
    		

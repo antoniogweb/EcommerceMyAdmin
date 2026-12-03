@@ -28,6 +28,11 @@ if (!defined('EG')) die('Direct access not allowed!');
 
 //you can access the whole set of classes and functions of MvcMyLibrary
 
+$validTimeZone = defined("APPLICATION_TIMEZONE") && preg_match("/^(?:UTC|[A-Za-z][A-Za-z0-9_-]*(?:\/[A-Za-z0-9_-]+)+)$/", APPLICATION_TIMEZONE) === 1;
+$timeZone = $validTimeZone ? APPLICATION_TIMEZONE : 'Europe/Rome';
+
+date_default_timezone_set($timeZone);
+
 Users_CheckAdmin::$usersModel = "UsersModel";
 Users_CheckAdmin::$groupsModel = "GroupsModel";
 Users_CheckAdmin::$sessionsModel = "SessioniModel";
@@ -47,13 +52,15 @@ if (defined('LOG_QUERIES_ENABLED'))
 
 $mysqli->query("set session sql_mode=''");
 
+// Imposto il timezone di MySQL
+if ($validTimeZone)
+	$mysqli->query("SET SESSION time_zone = '".date("P")."'");
+
 Url::$routes = array(
 	"ordine"	=>	"ordini/vedi/%d",
 );
 
 // Params::$logFunctionBeforeRedirect = array("F","checkPreparedStatement");
-
-date_default_timezone_set('Europe/Rome');
 
 // Carica le App
 if (!defined("APPS"))
@@ -999,6 +1006,12 @@ Helper_List::$filtersFormLayout = array(
 			"attributes"	=>	array(
 				"class"	=>	"form-control",
 				"placeholder"	=>	"Rifer. vendita..",
+			),
+		),
+		"tracking"		=>	array(
+			"type"	=>	"select",
+			"attributes"	=>	array(
+				"class"	=>	"form-control",
 			),
 		),
 	),

@@ -880,6 +880,9 @@ class BaseBaseController extends Controller
 		if (v("attiva_tipi_azienda"))
 			$this->m('RegusersModel')->fields .= ",id_tipo_azienda";
 		
+		if (v("attiva_check_tracking_newsletter"))
+			$this->m('RegusersModel')->fields .= ",tracking";
+		
 		$this->setCondizioniDatiUtente(0);
 		
 		if (isset($_POST['updateAction']))
@@ -923,6 +926,9 @@ class BaseBaseController extends Controller
 						// Iscrizione alla newsletter
 						if (isset($_POST["newsletter"]) && IntegrazioninewsletterModel::integrazioneAttiva())
 						{
+							// Aggiungo il campo per il tracking della newsletter
+							$datiCliente["tracking"] = isset($_POST["tracking"]) ? 1 : 0;
+							
 							IntegrazioninewsletterModel::getModulo()->iscrivi(IntegrazioninewsletterModel::elaboraDati($datiCliente));
 							
 							// Inserisco il contatto
@@ -1390,12 +1396,15 @@ class BaseBaseController extends Controller
 			{
 				$isNewsletter = true;
 				$campiForm = v("campo_form_newsletter");
-				$campiObbligatori = v("campo_form_newsletter_obbligatori");
+				$campiObbligatori = v("campo_form_newsletter_obbligatori") ? v("campo_form_newsletter_obbligatori") : $campiForm;
+				
+				if (v("attiva_check_tracking_newsletter"))
+					$campiForm .= ",tracking";
 			}
 			else
 			{
 				$campiForm = v("campo_form_contatti");
-				$campiObbligatori = v("campo_form_contatti_obbligatori");
+				$campiObbligatori = v("campo_form_contatti_obbligatori") ? v("campo_form_contatti_obbligatori") : $campiForm;
 			}
 		}
 		else
@@ -1409,7 +1418,7 @@ class BaseBaseController extends Controller
 		);
 		
 		$this->m('ContattiModel')->strongConditions['insert'] = array(
-			'checkNotEmpty'	=>	$campiObbligatori ? $campiObbligatori : $campiForm,
+			'checkNotEmpty'	=>	$campiObbligatori,
 			'checkMail'		=>	'email|'.gtext("Si prega di controllare il campo Email").'<div class="evidenzia">class_email</div>',
 		);
 		
