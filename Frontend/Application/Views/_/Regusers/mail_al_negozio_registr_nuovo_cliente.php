@@ -15,12 +15,12 @@
 <?php } ?>
 
 USERNAME: <b><?php echo $clean["username"];?></b><br />
-<?php if (strcmp($datiCliente["tipo_cliente"],"privato") === 0 || strcmp($datiCliente["tipo_cliente"],"libero_professionista") === 0) { ?>
-<?php echo gtextPlain("NOME");?>: <b><?php echo $datiCliente["nome"];?></b><br />
-<?php echo gtextPlain("COGNOME");?>: <b><?php echo $datiCliente["cognome"];?></b><br />
-<?php } ?>
 <?php if (strcmp($datiCliente["tipo_cliente"],"azienda") === 0) { ?>
 <?php echo gtextPlain("RAGIONE SOCIALE");?>: <b><?php echo $datiCliente["ragione_sociale"];?></b><br />
+<?php } ?>
+<?php if (strcmp($datiCliente["tipo_cliente"],"privato") === 0 || strcmp($datiCliente["tipo_cliente"],"libero_professionista") === 0 || v("nome_cognome_anche_se_tipo_azienda")) { ?>
+<?php echo gtextPlain("NOME");?>: <b><?php echo $datiCliente["nome"];?></b><br />
+<?php echo gtextPlain("COGNOME");?>: <b><?php echo $datiCliente["cognome"];?></b><br />
 <?php } ?>
 <?php if (strcmp($datiCliente["tipo_cliente"],"azienda") === 0 || strcmp($datiCliente["tipo_cliente"],"libero_professionista") === 0) { ?>
 <?php echo gtextPlain("PARTITA IVA");?>: <b><?php echo $datiCliente["p_iva"];?></b><br />
