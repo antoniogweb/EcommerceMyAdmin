@@ -72,7 +72,7 @@ class BaseRegusersController extends BaseController
 		$res = $this->m('RegusersModel')->clear()->where(array("id_user"=>(int)$this->s['registered']->status['id_user']))->send();
 		User::$dettagli = $res[0]['regusers'];
 		
-		$nomeCliente = (strcmp(User::$dettagli["tipo_cliente"],"privato") === 0 || strcmp(User::$dettagli["tipo_cliente"],"libero_professionista") === 0) ?  User::$dettagli["nome"] : User::$dettagli["ragione_sociale"];
+		$nomeCliente = (strcmp(User::$dettagli["tipo_cliente"],"privato") === 0 || strcmp(User::$dettagli["tipo_cliente"],"libero_professionista") === 0 || v("nome_cognome_anche_se_tipo_azienda")) ?  User::$dettagli["nome"] : User::$dettagli["ragione_sociale"];
 		
 		Output::setHeaderValue("Nome",$nomeCliente);
 	}
