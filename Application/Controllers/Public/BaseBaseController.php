@@ -227,7 +227,7 @@ class BaseBaseController extends Controller
 				
 				User::$groups = $this->s['registered']->status['groups'];
 				
-				$data['nomeCliente'] = User::$nomeCliente = (strcmp($data['dettagliUtente']["tipo_cliente"],"privato") === 0 || strcmp($data['dettagliUtente']["tipo_cliente"],"libero_professionista") === 0) ?  $data['dettagliUtente']["nome"] : $data['dettagliUtente']["ragione_sociale"];
+				$data['nomeCliente'] = User::$nomeCliente = (strcmp($data['dettagliUtente']["tipo_cliente"],"privato") === 0 || strcmp($data['dettagliUtente']["tipo_cliente"],"libero_professionista") === 0 || v("nome_cognome_anche_se_tipo_azienda")) ?  $data['dettagliUtente']["nome"] : $data['dettagliUtente']["ragione_sociale"];
 				
 				// Estraggo lo sconto dell'utente
 				User::setClasseSconto();
