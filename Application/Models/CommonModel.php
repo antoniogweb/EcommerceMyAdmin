@@ -421,7 +421,7 @@ trait CommonModel {
 	
 	public static function getNominativo($ordine)
 	{
-		if ($ordine["tipo_cliente"] == "azienda")
+		if ($ordine["tipo_cliente"] == "azienda" && !v("nome_cognome_anche_se_tipo_azienda"))
 			return $ordine["ragione_sociale"];
 		else
 			return $ordine["nome"]." ".$ordine["cognome"];
