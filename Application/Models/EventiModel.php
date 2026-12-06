@@ -26,6 +26,13 @@ class EventiModel extends PagesModel {
 	
 	public $hModelName = "EventicatModel";
 	
+	public function overrideFormStruct()
+	{
+		$this->formStruct["entries"]["indirizzo_localita_evento"] = array(
+			'labelString'=>	'Indirizzo evento',
+		);
+	}
+	
 	public function setFilters() {}
 	
 	public static function estremiEvento($id)
