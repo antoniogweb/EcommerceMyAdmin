@@ -963,7 +963,11 @@ class BaseBaseController extends Controller
 						if (!v("conferma_registrazione") && !v("gruppi_inseriti_da_approvare_alla_registrazione"))
 						{
 							if ($statoAccessoUtente == 'two-factor')
+							{
+								$this->logAccountCheck("REGISTRAZIONE", $clean["username"]);
+								
 								$this->redirectTwoFactorSendMail();
+							}
 							else if ($urlRedirect)
 								HeaderObj::location($urlRedirect);
 							else

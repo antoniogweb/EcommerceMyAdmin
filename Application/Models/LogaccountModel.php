@@ -28,6 +28,7 @@ class LogaccountModel extends GenericModel
 		"LOGIN"				=>	array("6"	=>	60),
 		"RECUPERO_PASSWORD"	=>	array("5"	=>	60),
 		"CAMBIO_EMAIL"		=>	array("0"	=>	60),
+		"REGISTRAZIONE"		=>	array("0"	=>	60),
 	);
 	
 	private static $instance = null; //instance of this class
