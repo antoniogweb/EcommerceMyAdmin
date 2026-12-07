@@ -960,14 +960,16 @@ class BaseBaseController extends Controller
 						
 						$urlRedirect = RegusersModel::getUrlRedirect();
 						
+						$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], true);
+						
 						if (!v("conferma_registrazione") && !v("gruppi_inseriti_da_approvare_alla_registrazione"))
 						{
-							$forzaVerificato = $statoAccessoUtente == 'two-factor' ? false : true;
-							
-							$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], $forzaVerificato);
-							
 							if ($statoAccessoUtente == 'two-factor')
+							{
+								$this->logAccountCheck("LOGIN", $_POST['username']);
+								
 								$this->redirectTwoFactorSendMail();
+							}
 							else if ($urlRedirect)
 								HeaderObj::location($urlRedirect);
 							else
@@ -980,11 +982,7 @@ class BaseBaseController extends Controller
 							$this->redirect("conferma-account/$tokenConferma");
 						}
 						else
-						{
-							$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], true);
-							
 							$this->redirect("avvisi");
-						}
 					}
 					else
 					{
@@ -1696,6 +1694,17 @@ class BaseBaseController extends Controller
 			{
 				$this->redirect("regusers/login");
 			}
+		}
+	}
+	
+	protected function logAccountCheck($azione, $email, $forzaVerificato = false)
+	{
+		$result = LogaccountModel::getInstance($azione)->check($email, $forzaVerificato);
+		
+		if (!$result)
+		{
+			$_SESSION['result'] = 'pausa_'.$azione;
+			$this->redirect("avvisi");
 		}
 	}
 }

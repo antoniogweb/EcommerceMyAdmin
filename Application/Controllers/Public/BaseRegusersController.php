@@ -77,17 +77,6 @@ class BaseRegusersController extends BaseController
 		Output::setHeaderValue("Nome",$nomeCliente);
 	}
 	
-	protected function logAccountCheck($azione, $email, $forzaVerificato = false)
-	{
-		$result = LogaccountModel::getInstance($azione)->check($email, $forzaVerificato);
-		
-		if (!$result)
-		{
-			$_SESSION['result'] = 'pausa_'.$azione;
-			$this->redirect("avvisi");
-		}
-	}
-	
 	public function login()
 	{
 		$data['title'] = $this->aggiungiNomeNegozioATitle(gtext('Login'));
