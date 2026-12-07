@@ -77,9 +77,9 @@ class BaseRegusersController extends BaseController
 		Output::setHeaderValue("Nome",$nomeCliente);
 	}
 	
-	protected function logAccountCheck($azione, $email)
+	protected function logAccountCheck($azione, $email, $forzaVerificato = false)
 	{
-		$result = LogaccountModel::getInstance($azione)->check($email);
+		$result = LogaccountModel::getInstance($azione)->check($email, $forzaVerificato);
 		
 		if (!$result)
 		{
@@ -671,6 +671,8 @@ class BaseRegusersController extends BaseController
 
 							if (count($res) > 0)
 							{
+								$this->logAccountCheck("CONFERMA_ACCOUNT", $_POST['username']);
+								
 								$e_mail = $res[0]['regusers']['username'];
 								$id_user = (int)$res[0]['regusers']['id_user'];
 								
@@ -1032,6 +1034,9 @@ class BaseRegusersController extends BaseController
 							{
 								if ($this->m('RegusersModel')->checkCodice($clean['id_user'], $clean['conf_token'], $clean["codice"]))
 								{
+									// Segno la conferma dell'account come avvenuto con successo
+									LogaccountModel::getInstance()->restoreFromSession()->set(1);
+									
 									$this->s['registered']->twoFactorResetSession($clean['id_user']);
 									$this->maindaMailNegozioNuovaRegistrazione($clean['id_user']);
 									
@@ -1121,7 +1126,7 @@ class BaseRegusersController extends BaseController
 								
 								if ($this->m('RegusersModel')->pUpdate($clean['id_user']))
 								{
-									// Segno il login come avvenuto con successo
+									// Segno il cambio password come avvenuto con successo
 									LogaccountModel::getInstance()->restoreFromSession()->set(1);
 									
 									$_SESSION['result'] = 'password_cambiata';

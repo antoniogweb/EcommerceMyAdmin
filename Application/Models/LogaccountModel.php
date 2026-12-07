@@ -29,6 +29,7 @@ class LogaccountModel extends GenericModel
 		"RECUPERO_PASSWORD"	=>	array("5"	=>	60),
 		"CAMBIO_EMAIL"		=>	array("0"	=>	60),
 		"REGISTRAZIONE"		=>	array("0"	=>	60),
+		"CONFERMA_ACCOUNT"	=>	array("5"	=>	60),
 	);
 	
 	private static $instance = null; //instance of this class
@@ -131,7 +132,7 @@ class LogaccountModel extends GenericModel
 		return 0;
 	}
 	
-	public function check($email)
+	public function check($email, $forzaVerificato = false)
 	{
 		$azione = self::$instance->getAzione();
 		
@@ -168,6 +169,9 @@ class LogaccountModel extends GenericModel
 		), "sanitizeAll");
 		
 		$_SESSION["log_account_unique_id"] = $uniqueId;
+		
+		if ($forzaVerificato)
+			self::$instance->setValue("azione_verificata", 1);
 		
 		self::$instance->insert();
 		

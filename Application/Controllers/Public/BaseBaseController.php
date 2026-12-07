@@ -962,21 +962,29 @@ class BaseBaseController extends Controller
 						
 						if (!v("conferma_registrazione") && !v("gruppi_inseriti_da_approvare_alla_registrazione"))
 						{
+							$forzaVerificato = $statoAccessoUtente == 'two-factor' ? false : true;
+							
+							$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], $forzaVerificato);
+							
 							if ($statoAccessoUtente == 'two-factor')
-							{
-								$this->logAccountCheck("REGISTRAZIONE", $clean["username"]);
-								
 								$this->redirectTwoFactorSendMail();
-							}
 							else if ($urlRedirect)
 								HeaderObj::location($urlRedirect);
 							else
 								$this->redirect("avvisi");
 						}
 						else if (v("conferma_registrazione"))
+						{
+							$this->logAccountCheck("CONFERMA_ACCOUNT", $_POST['username']);
+							
 							$this->redirect("conferma-account/$tokenConferma");
+						}
 						else
+						{
+							$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], true);
+							
 							$this->redirect("avvisi");
+						}
 					}
 					else
 					{
