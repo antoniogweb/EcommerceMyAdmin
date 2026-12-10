@@ -70,7 +70,7 @@ class Sendpulse extends Newsletter
 			
 			$campoTracking = trim($this->params["campo_tracking"] ?? "");
 			if ($campoTracking !== "")
-				$variables[$campoTracking] = !empty($valori["tracking"]) ? 1 : 0;
+				$variables[$campoTracking] = !empty($valori["tracking"]) ? "S" : "N";
 			
 			$bookID = $this->params["codice_lista"];
 			$emails = array(
