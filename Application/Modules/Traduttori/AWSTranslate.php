@@ -82,6 +82,7 @@ class AWSTranslate extends Traduttore
 			
 			// Sanitizzazione HTML
 			$testo = Purifier::purify($testo);
+			$testo = str_replace('&amp;', '&', $testo);
 			
 			// Ripristino placeholder
 			$testo = $this->ripristinaPlaceholder($testo)."\n";
