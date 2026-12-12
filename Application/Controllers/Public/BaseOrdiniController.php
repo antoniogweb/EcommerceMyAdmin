@@ -1249,6 +1249,8 @@ class BaseOrdiniController extends BaseController
 		
 		$elencoCorrieri = $this->m("CorrieriModel")->elencoCorrieri();
 		
+		$arrayCampiSpedizioneNonObbligatori = array();
+		
 		//imposto spedizione uguale a fatturazione
 		if ((isset($_POST["spedisci_dati_fatturazione"]) && strcmp($_POST["spedisci_dati_fatturazione"],"Y") === 0) || !v("attiva_spedizione"))
 		{
@@ -1256,7 +1258,7 @@ class BaseOrdiniController extends BaseController
 			
 			foreach ($campiSpedizione as $cs)
 			{
-				$_POST[$cs] = $this->request->post(str_replace("_spedizione","",$cs),"","none");
+				$_POST[$cs] = $arrayCampiSpedizioneNonObbligatori[$cs] = $this->request->post(str_replace("_spedizione","",$cs),"","none");
 			}
 			
 			if (!in_array($_POST["nazione_spedizione"], $codiciSpedizioneAttivi))
@@ -1337,6 +1339,13 @@ class BaseOrdiniController extends BaseController
 		}
 		
 		$campiObbligatoriComuni .= $campiObbligatoriAggiuntivi;
+		
+		if (count($arrayCampiSpedizioneNonObbligatori) > 0)
+		{
+			$arrayCampiObbligatoriComuni = explode(",", $campiObbligatoriComuni);
+			$arrayCampiObbligatoriComuni = array_diff($arrayCampiObbligatoriComuni, array_keys($arrayCampiSpedizioneNonObbligatori));
+			$campiObbligatoriComuni = implode(",", $arrayCampiObbligatoriComuni);
+		}
 		
 		$campoPIva = "";
 		
