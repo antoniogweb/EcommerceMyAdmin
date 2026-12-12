@@ -73,7 +73,7 @@ if (isset($_SESSION['result']))
 		
 		$titoloPagina = gtextPlain("Account rinnovato");
 	}
-	else if (strcmp($_SESSION['result'],'pausa_LOGIN') === 0 || strcmp($_SESSION['result'],'pausa_RECUPERO_PASSWORD') === 0)
+	else if (strcmp($_SESSION['result'],'pausa_LOGIN') === 0 || strcmp($_SESSION['result'],'pausa_RECUPERO_PASSWORD') === 0 || strcmp($_SESSION['result'],'pausa_CONFERMA_ACCOUNT') === 0)
 	{
 		$breadcrumb = array(
 			gtextPlain("Home") 		=> $this->baseUrl,
@@ -117,6 +117,9 @@ include(tpf("/Elementi/Pagine/page_top.php"));
 			<?php include(tpf("/Elementi/Registrazione/vai_alla_home.php")); ?>
 		<?php } else if (strcmp($_SESSION['result'],'pausa_RECUPERO_PASSWORD') === 0) { ?>
 			<?php include(tpf("/Elementi/Registrazione/Resoconto/account_pausa_RECUPERO_PASSWORD.php")); ?>
+			<?php include(tpf("/Elementi/Registrazione/vai_alla_home.php")); ?>
+		<?php } else if (strcmp($_SESSION['result'],'pausa_CONFERMA_ACCOUNT') === 0) { ?>
+			<?php include(tpf("/Elementi/Registrazione/Resoconto/account_pausa_CONFERMA_ACCOUNT.php")); ?>
 			<?php include(tpf("/Elementi/Registrazione/vai_alla_home.php")); ?>
 		<?php } else if (strcmp($_SESSION['result'],'utente_creato') === 0 || strcmp($_SESSION['result'],'agente_creato') === 0) { ?>
 			<?php if (!v("conferma_registrazione") && !v("gruppi_inseriti_da_approvare_alla_registrazione")) { ?>

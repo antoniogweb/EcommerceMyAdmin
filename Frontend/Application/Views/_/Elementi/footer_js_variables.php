@@ -65,5 +65,6 @@
 	var alert_error_class = '<?php echo v("alert_error_class");?>';
 	var alert_success_class = '<?php echo v("alert_success_class");?>';
 	<?php } ?>
+	var nome_cognome_anche_se_tipo_azienda = <?php echo v("nome_cognome_anche_se_tipo_azienda") ? "true" : "false"; ?>;
 </script>
 <?php $jsVariablesLoaded = true;?>

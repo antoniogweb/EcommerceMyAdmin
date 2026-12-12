@@ -56,6 +56,9 @@ if (typeof messaggio_coupon_rimosso == "undefined")
 if (typeof messaggio_coupon_applicato == "undefined")
 	var messaggio_coupon_applicato = 'Coupon applicato';
 
+if (typeof nome_cognome_anche_se_tipo_azienda == "undefined")
+	var nome_cognome_anche_se_tipo_azienda = false;
+
 $ = jQuery;
 
 var campiObbligatoriNonCompilati = [];
@@ -106,8 +109,18 @@ function updateFormTipoCliente()
 	{
 		$(".tr_ragione_sociale").removeClass("uk-hidden");
 		$(".tr_p_iva").removeClass("uk-hidden");
-		$(".tr_nome").addClass("uk-hidden");
-		$(".tr_cognome").addClass("uk-hidden");
+		
+		if (nome_cognome_anche_se_tipo_azienda)
+		{
+			$(".tr_nome").removeClass("uk-hidden");
+			$(".tr_cognome").removeClass("uk-hidden");
+		}
+		else
+		{
+			$(".tr_nome").addClass("uk-hidden");
+			$(".tr_cognome").addClass("uk-hidden");
+		}
+		
 		$(".blocco_fatturazione_elettronica").removeClass("uk-hidden");
 		$(".campo_check_fattura").addClass("uk-hidden");
 	}

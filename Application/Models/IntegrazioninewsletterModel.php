@@ -155,6 +155,7 @@ class IntegrazioninewsletterModel extends GenericModel
 		$valoriFinali = array();
 		
 		$valoriFinali["email"] = isset($valori["email"]) ? $valori["email"] : $valori["username"];
+		$valoriFinali["tracking"] = isset($valori["tracking"]) ? $valori["tracking"] : 0;
 		
 		if (isset($valori["tipo_cliente"]))
 		{

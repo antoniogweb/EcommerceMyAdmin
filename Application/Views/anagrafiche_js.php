@@ -67,7 +67,7 @@ function updateForm()
 		if (pIvaPresente)
 			$(".p_iva").css("display","block");
 		
-		<?php if (!v("nome_cognome_anche_azienda")) { ?>
+		<?php if (!v("nome_cognome_anche_azienda") && !v("nome_cognome_anche_se_tipo_azienda")) { ?>
 		$(".nome").css("display","none");
 		$(".cognome").css("display","none");
 		<?php } ?>

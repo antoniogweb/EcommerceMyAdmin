@@ -1355,7 +1355,9 @@ class BaseOrdiniController extends BaseController
 			}
 			else
 			{
-				$this->m('OrdiniModel')->addStrongCondition("insert",'checkNotEmpty',"ragione_sociale,$campoPIva".$campiObbligatoriComuni);
+				$campiNominativi = v("nome_cognome_anche_se_tipo_azienda") ? "nome,cognome,ragione_sociale" : "ragione_sociale";
+				
+				$this->m('OrdiniModel')->addStrongCondition("insert",'checkNotEmpty',"$campiNominativi,$campoPIva".$campiObbligatoriComuni);
 			}
 			
 			$this->m('OrdiniModel')->addSoftCondition("both",'checkMail',"pec|".gtext("Si prega di ricontrollare <b>l'indirizzo Pec</b>")."<div class='evidenzia'>class_pec</div>");

@@ -123,22 +123,8 @@ class VariabiliModel extends GenericModel {
 		"email_aziendale"			=>	"",
 		"piattaforma_in_sviluppo"	=>	1,
 		"email_sviluppo"			=>	"",
-		"insert_account_fields"		=>	"nome,cognome,ragione_sociale,p_iva,codice_fiscale,indirizzo,cap,provincia,citta,telefono,username,accetto,tipo_cliente,nazione,pec,codice_destinatario,dprovincia,telefono_2",
-		"account_attiva_conferma_password"	=>	1,
-		"account_attiva_conferma_username"	=>	1,
-		"insert_account_nominativo_obbligatorio"	=>	1,
-		"insert_account_cf_obbligatorio"			=>	1,
-		"insert_account_p_iva_obbligatorio"			=>	1,
-		"insert_account_indirizzo_obbligatorio"	=>	1,
-		"insert_account_citta_obbligatoria"		=>	1,
-		"insert_account_telefono_obbligatorio"	=>	1,
-		"insert_account_nazione_obbligatoria"	=>	1,
-		"insert_account_provincia_obbligatoria"	=>	1,
-		"insert_account_cap_obbligatorio"		=>	1,
-		"insert_ordine_telefono_obbligatorio"	=>	1,
 		"debug_get_variable"		=>	"",
 		"debug_retargeting_get_variable"		=>	"",
-		"insert_account_sdi_pec_obbligatorio"	=>	1,
 		"main_slide_order"			=>	"pages.id_order desc",
 		"abilita_blocco_acquisto_diretto"	=>	0,
 		"tipo_cliente_default"		=>	"privato",
@@ -326,7 +312,6 @@ class VariabiliModel extends GenericModel {
 		"var_query_string_id_rif"	=>	"id_rif", // id a cui si riferisce la pagina in questione (ex id prodotto per i feedback)
 		"var_query_string_id_comb"	=>	"id_comb", // id a cui si riferisce la combinazione in questione (ex id combinazione per i feedback)
 		"attiva_prodotti_piu_venduti"	=>	1, // se mostrare o no la sezione dei prodotti più venduti
-		"permetti_eliminazione_account"	=>	1, // se attivo, gli utenti possono eliminare l'account in autonomia
 		"attiva_modifica_massiva_codici"	=>	0, // permetti la modifica massiva dei codici (solo singola pagina)
 		"mostra_soci"	=>	0, // se mostrare la sezione "soci"
 		"mostra_alimenti"	=>	0, // se mostrare la sezione "alimenti"
@@ -1001,6 +986,23 @@ class VariabiliModel extends GenericModel {
 		"attiva_documenti_in_marchi"	=>	0, // se impostato su 1, permette il caricamento dei documenti nei marchi
 		### ACCESSIBILITÀ ##
 		"attiva_messaggi_alert_status"	=>	0, // se mostrare i messaggi role="status" e role="alert"
+		### ACCOUNT ##
+		"insert_account_fields"		=>	"nome,cognome,ragione_sociale,p_iva,codice_fiscale,indirizzo,cap,provincia,citta,telefono,username,accetto,tipo_cliente,nazione,pec,codice_destinatario,dprovincia,telefono_2",
+		"account_attiva_conferma_password"	=>	1,
+		"account_attiva_conferma_username"	=>	1,
+		"insert_account_nominativo_obbligatorio"	=>	1,
+		"insert_account_cf_obbligatorio"			=>	1,
+		"insert_account_p_iva_obbligatorio"			=>	1,
+		"insert_account_indirizzo_obbligatorio"	=>	1,
+		"insert_account_citta_obbligatoria"		=>	1,
+		"insert_account_telefono_obbligatorio"	=>	1,
+		"insert_account_nazione_obbligatoria"	=>	1,
+		"insert_account_provincia_obbligatoria"	=>	1,
+		"insert_account_cap_obbligatorio"		=>	1,
+		"insert_ordine_telefono_obbligatorio"	=>	1,
+		"insert_account_sdi_pec_obbligatorio"	=>	1,
+		"permetti_eliminazione_account"	=>	1, // se attivo, gli utenti possono eliminare l'account in autonomia
+		"nome_cognome_anche_se_tipo_azienda"	=>	0, // se impostato su 1, alla registrazione l'utente dovrà inserire nome e cognome anche se azienda
 		###
 		"attiva_tag_in_testi"	=>	0, // se impostato a 0 sarà possibile selezionare il tag contenitore dell'elemento
 		"attiva_redirect"		=>	0, // se impostato a 1, permette di gestire i redirect

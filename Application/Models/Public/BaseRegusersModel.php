@@ -362,7 +362,12 @@ class BaseRegusersModel extends Model_Tree
 		$campiNominativi = "";
 		
 		if (v("insert_account_nominativo_obbligatorio"))
-			$campiNominativi = ($tipo_cliente != "azienda") ? ",nome,cognome" : ",ragione_sociale";
+		{
+			if ($tipo_cliente != "azienda")
+				$campiNominativi = ",nome,cognome";
+			else
+				$campiNominativi = v("nome_cognome_anche_se_tipo_azienda") ? ",nome,cognome,ragione_sociale" : ",ragione_sociale";
+		}
 		
 		$campiObbligatori = $campiObbligatoriComuni.$campiNominativi.",".$campoPIva."username".$campiObbligatoriAggiuntivi;
 		

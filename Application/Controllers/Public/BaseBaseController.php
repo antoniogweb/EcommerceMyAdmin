@@ -227,7 +227,7 @@ class BaseBaseController extends Controller
 				
 				User::$groups = $this->s['registered']->status['groups'];
 				
-				$data['nomeCliente'] = User::$nomeCliente = (strcmp($data['dettagliUtente']["tipo_cliente"],"privato") === 0 || strcmp($data['dettagliUtente']["tipo_cliente"],"libero_professionista") === 0) ?  $data['dettagliUtente']["nome"] : $data['dettagliUtente']["ragione_sociale"];
+				$data['nomeCliente'] = User::$nomeCliente = (strcmp($data['dettagliUtente']["tipo_cliente"],"privato") === 0 || strcmp($data['dettagliUtente']["tipo_cliente"],"libero_professionista") === 0 || v("nome_cognome_anche_se_tipo_azienda")) ?  $data['dettagliUtente']["nome"] : $data['dettagliUtente']["ragione_sociale"];
 				
 				// Estraggo lo sconto dell'utente
 				User::setClasseSconto();
@@ -960,17 +960,27 @@ class BaseBaseController extends Controller
 						
 						$urlRedirect = RegusersModel::getUrlRedirect();
 						
+						$this->logAccountCheck("REGISTRAZIONE", $_POST['username'], true);
+						
 						if (!v("conferma_registrazione") && !v("gruppi_inseriti_da_approvare_alla_registrazione"))
 						{
 							if ($statoAccessoUtente == 'two-factor')
+							{
+								$this->logAccountCheck("LOGIN", $_POST['username']);
+								
 								$this->redirectTwoFactorSendMail();
+							}
 							else if ($urlRedirect)
 								HeaderObj::location($urlRedirect);
 							else
 								$this->redirect("avvisi");
 						}
 						else if (v("conferma_registrazione"))
+						{
+							$this->logAccountCheck("CONFERMA_ACCOUNT", $_POST['username']);
+							
 							$this->redirect("conferma-account/$tokenConferma");
+						}
 						else
 							$this->redirect("avvisi");
 					}
@@ -1684,6 +1694,17 @@ class BaseBaseController extends Controller
 			{
 				$this->redirect("regusers/login");
 			}
+		}
+	}
+	
+	protected function logAccountCheck($azione, $email, $forzaVerificato = false)
+	{
+		$result = LogaccountModel::getInstance($azione)->check($email, $forzaVerificato);
+		
+		if (!$result)
+		{
+			$_SESSION['result'] = 'pausa_'.$azione;
+			$this->redirect("avvisi");
 		}
 	}
 }
