@@ -1096,7 +1096,7 @@ class BaseContenutiController extends BaseController
 		$iChildren = array();
 		foreach ($iChildrenGross as $row)
 		{
-			if ($this->m("CategoriesModel")->hasActivePages($row["categories"]["id_c"]))
+			if (!v("mostra_sotto_categorie_solo_se_hanno_prodotti_attivi") || $this->m("CategoriesModel")->hasActivePages($row["categories"]["id_c"]))
 				$iChildren[] = $row;
 		}
 		
