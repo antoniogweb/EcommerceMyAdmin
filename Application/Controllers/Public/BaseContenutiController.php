@@ -1176,8 +1176,6 @@ class BaseContenutiController extends BaseController
 		if (VariabiliModel::attivaDataPubblicazione($firstSection))
 			$this->m("PagesModel")->addWhereDaPubblicare();
 		
-		$this->addOrderByClause($firstSection, null, $attivaOrderBy);
-		
 		if ($this->catSWhere)
 			$this->m("PagesModel")->sWhere($this->catSWhere);
 		
@@ -1218,12 +1216,21 @@ class BaseContenutiController extends BaseController
 			$bindedValues[] = (int)$clean['id'];
 			// $this->m("PagesModel")->sWhere(array("(pages.id_c in(".$this->m("PagesModel")->placeholdersFromArray($children).") OR pages.id_page in (select id_page from pages_categories where id_c = ?))",$bindedValues));
 			
-			$this->m("PagesModel")->sWhere(array("(pages.id_c in(".$this->m("PagesModel")->placeholdersFromArray($children).") OR EXISTS ( select 1 from pages_categories where pages_categories.id_page = pages.id_page and pages_categories.id_c = ? ))",$bindedValues));
+			$sWhereCategory = array("(pages.id_c in(".$this->m("PagesModel")->placeholdersFromArray($children).") OR EXISTS ( select 1 from pages_categories where pages_categories.id_page = pages.id_page and pages_categories.id_c = ? ))",$bindedValues);
+			
+			$this->m("PagesModel")->sWhere($sWhereCategory);
 		}
 		else
-			$this->m("PagesModel")->aWhere(array(
-				"in" => array("-id_c" => $children),
-			));
+		{
+			$sWhereCategory = array("(pages.id_c in(".$this->m("PagesModel")->placeholdersFromArray($children)."))",$children);
+			
+			$this->m("PagesModel")->sWhere($sWhereCategory);
+			// $this->m("PagesModel")->aWhere(array(
+			// 	"in" => array("-id_c" => $children),
+			// ));
+		}
+		
+		$this->addOrderByClause($firstSection, null, $attivaOrderBy, $sWhereCategory);
 		
 		if ($this->idMarchio && !in_array("[marchio]",$escludi))
 			$this->m("PagesModel")->aWhere(array(
@@ -1458,7 +1465,7 @@ class BaseContenutiController extends BaseController
 			$this->m("PagesModel")->aWhere($wherePromo);
 	}
 	
-	protected function addOrderByClause($firstSection, $urlOrdinamento = null, $attivaOrderBy = true)
+	protected function addOrderByClause($firstSection, $urlOrdinamento = null, $attivaOrderBy = true, $sWhereCategory = array())
 	{
 		if ($attivaOrderBy)
 		{
@@ -1479,30 +1486,36 @@ class BaseContenutiController extends BaseController
 			
 			$campoPrezzoMinimo = v("sconti_combinazioni_automatiche") ? "price_scontato" : "price";
 			
+			$sWhereCategoryJoin = isset($sWhereCategory[0]) ? " inner join pages on pages.id_page = combinazioni.id_page " : "";
+			$sWhereCategoryString = isset($sWhereCategory[0]) ? " AND " . $sWhereCategory[0] : "";
+			
 			$bindedValues = array();
 			
 			if (VariabiliModel::combinazioniLinkVeri())
 			{
 				if (User::$nazione)
 				{
-					$tabellaCombinazioni = "(select combinazioni.id_page,coalesce(combinazioni_listini.$campoPrezzoMinimo,combinazioni.$campoPrezzoMinimo) as prezzo_minimo,coalesce(combinazioni_listini.$campoPrezzoMinimoIvato,combinazioni.$campoPrezzoMinimoIvato) as prezzo_minimo_ivato from combinazioni left join combinazioni_listini on combinazioni_listini.id_c = combinazioni.id_c and combinazioni_listini.nazione = ? where combinazioni.canonical = 1 and combinazioni.acquistabile = 1) as combinazioni_minime";
+					$tabellaCombinazioni = "(select combinazioni.id_page,coalesce(combinazioni_listini.$campoPrezzoMinimo,combinazioni.$campoPrezzoMinimo) as prezzo_minimo,coalesce(combinazioni_listini.$campoPrezzoMinimoIvato,combinazioni.$campoPrezzoMinimoIvato) as prezzo_minimo_ivato from combinazioni left join combinazioni_listini on combinazioni_listini.id_c = combinazioni.id_c and combinazioni_listini.nazione = ? $sWhereCategoryJoin where combinazioni.canonical = 1 and combinazioni.acquistabile = 1 $sWhereCategoryString) as combinazioni_minime";
 					
 					$bindedValues[] = sanitizeAll(User::$nazione);
 				}
 				else
-					$tabellaCombinazioni = "(select id_page,$campoPrezzoMinimo as prezzo_minimo,$campoPrezzoMinimoIvato as prezzo_minimo_ivato from combinazioni where combinazioni.canonical = 1 and combinazioni.acquistabile = 1) as combinazioni_minime";
+					$tabellaCombinazioni = "(select combinazioni.id_page,combinazioni.$campoPrezzoMinimo as prezzo_minimo,combinazioni.$campoPrezzoMinimoIvato as prezzo_minimo_ivato from combinazioni $sWhereCategoryJoin where combinazioni.canonical = 1 and combinazioni.acquistabile = 1 $sWhereCategoryString) as combinazioni_minime";
 			}
 			else
 			{
 				if (User::$nazione)
 				{
-					$tabellaCombinazioni = "(select combinazioni.id_page,min(coalesce(combinazioni_listini.$campoPrezzoMinimo,combinazioni.$campoPrezzoMinimo)) as prezzo_minimo,min(coalesce(combinazioni_listini.$campoPrezzoMinimoIvato,combinazioni.$campoPrezzoMinimoIvato)) as prezzo_minimo_ivato from combinazioni left join combinazioni_listini on combinazioni_listini.id_c = combinazioni.id_c and combinazioni_listini.nazione = ? where combinazioni.acquistabile = 1 group by combinazioni.id_page) as combinazioni_minime";
+					$tabellaCombinazioni = "(select combinazioni.id_page,min(coalesce(combinazioni_listini.$campoPrezzoMinimo,combinazioni.$campoPrezzoMinimo)) as prezzo_minimo,min(coalesce(combinazioni_listini.$campoPrezzoMinimoIvato,combinazioni.$campoPrezzoMinimoIvato)) as prezzo_minimo_ivato from combinazioni left join combinazioni_listini on combinazioni_listini.id_c = combinazioni.id_c and combinazioni_listini.nazione = ? $sWhereCategoryJoin where combinazioni.acquistabile = 1 $sWhereCategoryString group by combinazioni.id_page) as combinazioni_minime";
 					
 					$bindedValues[] = sanitizeAll(User::$nazione);
 				}
 				else
-					$tabellaCombinazioni = "(select id_page,min($campoPrezzoMinimo) as prezzo_minimo,min($campoPrezzoMinimoIvato) as prezzo_minimo_ivato from combinazioni where combinazioni.acquistabile = 1 group by combinazioni.id_page) as combinazioni_minime";
+					$tabellaCombinazioni = "(select combinazioni.id_page,min(combinazioni.$campoPrezzoMinimo) as prezzo_minimo,min(combinazioni.$campoPrezzoMinimoIvato) as prezzo_minimo_ivato from combinazioni $sWhereCategoryJoin where combinazioni.acquistabile = 1 $sWhereCategoryString group by combinazioni.id_page) as combinazioni_minime";
 			}
+			
+			if (isset($sWhereCategory[1]))
+				$bindedValues = array_merge($bindedValues, $sWhereCategory[1]);
 			
 			$this->m("PagesModel")->inner(array($tabellaCombinazioni,$bindedValues))->on("pages.id_page = combinazioni_minime.id_page");
 		}
