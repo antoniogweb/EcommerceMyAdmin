@@ -114,4 +114,22 @@ class BaseCronController extends Controller
 		require_once(ROOT . "/admin/Application/Commands/azioni/ai.php");
 		echo "</pre>";
 	}
+	
+	public function svuotacache()
+	{
+		if (!VariabiliModel::checkToken("token_cron_svuota_cache"))
+			$this->responseCode(403);
+		
+		$this->clean();
+		
+		$options = array(
+			"azione" => isset($_GET["azione"]) ? (string)$_GET["azione"] : "",
+		);
+		
+		$options = $this->getOpzioni($options, array());
+		
+		echo "<pre>";
+		require_once(ROOT . "/admin/Application/Commands/azioni/svuota_cache.php");
+		echo "</pre>";
+	}
 }
