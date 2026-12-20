@@ -1230,7 +1230,7 @@ class BaseContenutiController extends BaseController
 			// ));
 		}
 		
-		$this->addOrderByClause($firstSection, null, $attivaOrderBy, $sWhereCategory);
+		$this->addOrderByClause($firstSection, null, $attivaOrderBy);
 		
 		if ($this->idMarchio && !in_array("[marchio]",$escludi))
 			$this->m("PagesModel")->aWhere(array(
