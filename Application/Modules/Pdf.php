@@ -121,29 +121,29 @@ class Pdf
 			return true;
 		}
 
-		if (class_exists("\Karriere\PdfMerge\PdfMerge"))
-		{
-			$pdfMerge = new \Karriere\PdfMerge\PdfMerge();
-			
-			$conteggio = 0;
-			
-			foreach ($pdfFilesToMerge as $path)
-			{
-				if (file_exists($path))
-				{
-					$pdfMerge->add($path);
-					
-					$conteggio++;
-				}
-			}
-			
-			if ($conteggio)
-			{
-				$pdfMerge->merge($outputFilePath, $tipoOutput);
-				
-				return true;
-			}
-		}
+// 		if (class_exists("\Karriere\PdfMerge\PdfMerge"))
+// 		{
+// 			$pdfMerge = new \Karriere\PdfMerge\PdfMerge();
+// 			
+// 			$conteggio = 0;
+// 			
+// 			foreach ($pdfFilesToMerge as $path)
+// 			{
+// 				if (file_exists($path))
+// 				{
+// 					$pdfMerge->add($path);
+// 					
+// 					$conteggio++;
+// 				}
+// 			}
+// 			
+// 			if ($conteggio)
+// 			{
+// 				$pdfMerge->merge($outputFilePath, $tipoOutput);
+// 				
+// 				return true;
+// 			}
+// 		}
 		
 		return false;
 	}
