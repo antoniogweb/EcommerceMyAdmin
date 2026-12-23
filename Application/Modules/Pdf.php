@@ -83,6 +83,44 @@ class Pdf
 	*/
 	public static function merge($pdfFilesToMerge, $outputFilePath, $tipoOutput = "I")
 	{
+		if (class_exists("\\Com\\Tecnick\\Pdf\\Tcpdf"))
+		{
+			$pdf = new \Com\Tecnick\Pdf\Tcpdf();
+			$conteggio = 0;
+
+			foreach ($pdfFilesToMerge as $path)
+			{
+				if (is_file($path) && is_readable($path))
+				{
+					$pdfData = file_get_contents($path);
+
+					if ($pdfData !== false)
+					{
+						$sourceId = $pdf->setImportSourceData($pdfData);
+						$pdf->appendDocument($sourceId);
+						$conteggio++;
+					}
+				}
+			}
+
+			if (!$conteggio)
+				return false;
+
+			$pdf->setPDFFilename(basename($outputFilePath));
+			$pdfContent = $pdf->getOutPDFString();
+			$tipoOutput = strtoupper($tipoOutput);
+
+			if ($tipoOutput === "F")
+				return file_put_contents($outputFilePath, $pdfContent, LOCK_EX) !== false;
+
+			if ($tipoOutput === "D")
+				$pdf->downloadPDF($pdfContent);
+			else
+				$pdf->renderPDF($pdfContent);
+
+			return true;
+		}
+
 		if (class_exists("\Karriere\PdfMerge\PdfMerge"))
 		{
 			$pdfMerge = new \Karriere\PdfMerge\PdfMerge();
