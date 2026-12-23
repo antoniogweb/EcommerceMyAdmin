@@ -409,6 +409,180 @@ use Aws\AwsClient;
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result createAnalyticsDashboard(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Tags?: array<string, string>,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createAnalyticsDashboardAsync(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Tags?: array<string, string>,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result createAnalyticsWidget(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     Tags?: array<string, string>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createAnalyticsWidgetAsync(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     Tags?: array<string, string>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createAttachedFile(array $args = [])
  * @phpstan-method \Aws\Result createAttachedFile(array{
  *     ClientToken?: string,
@@ -748,7 +922,11 @@ use Aws\AwsClient;
  *     AsDraft?: bool,
  *     Tags?: array<string, string>,
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
  *     LanguageConfiguration?: array{
  *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
  *         ...,
@@ -773,7 +951,11 @@ use Aws\AwsClient;
  *     AsDraft?: bool,
  *     Tags?: array<string, string>,
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
  *     LanguageConfiguration?: array{
  *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
  *         ...,
@@ -1204,7 +1386,7 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     Name?: string,
  *     TriggerEventSource?: array{
- *         EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *         EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *         IntegrationAssociationId?: string,
  *         ...,
  *     },
@@ -1236,7 +1418,7 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     Name?: string,
  *     TriggerEventSource?: array{
- *         EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *         EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *         IntegrationAssociationId?: string,
  *         ...,
  *     },
@@ -1353,11 +1535,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Status?: 'PUBLISHED'|'SAVED',
  *     TestCaseId?: string,
  *     Tags?: array<string, string>,
@@ -1373,11 +1585,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Status?: 'PUBLISHED'|'SAVED',
  *     TestCaseId?: string,
  *     Tags?: array<string, string>,
@@ -1605,6 +1847,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteAllEntitySessions(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
+ * @method \Aws\Result deleteAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result deleteAnalyticsDashboard(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAnalyticsDashboardAsync(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \Aws\Result deleteAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result deleteAnalyticsWidget(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAnalyticsWidgetAsync(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
  * @method \Aws\Result deleteAttachedFile(array $args = [])
  * @phpstan-method \Aws\Result deleteAttachedFile(array{InstanceId?: string, FileId?: string, AssociatedResourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAttachedFileAsync(array $args = [])
@@ -1793,6 +2043,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeAgentStatus(array{InstanceId?: string, AgentStatusId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAgentStatusAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeAgentStatusAsync(array{InstanceId?: string, AgentStatusId?: string, ...} $args = [])
+ * @method \Aws\Result describeAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result describeAnalyticsDashboard(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAnalyticsDashboardAsync(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \Aws\Result describeAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result describeAnalyticsWidget(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAnalyticsWidgetAsync(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
  * @method \Aws\Result describeAttachedFilesConfiguration(array $args = [])
  * @phpstan-method \Aws\Result describeAttachedFilesConfiguration(array{InstanceId?: string, AttachmentScope?: 'CASE'|'CHAT'|'EMAIL'|'TASK', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAttachedFilesConfigurationAsync(array $args = [])
@@ -1860,13 +2118,13 @@ use Aws\AwsClient;
  * @method \Aws\Result describeInstanceAttribute(array $args = [])
  * @phpstan-method \Aws\Result describeInstanceAttribute(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeInstanceAttributeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeInstanceAttributeAsync(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeInstanceStorageConfig(array $args = [])
@@ -2437,6 +2695,10 @@ use Aws\AwsClient;
  *     AgentStatusTypes?: list<'CUSTOM'|'OFFLINE'|'ROUTABLE'>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listAnalyticsDashboards(array $args = [])
+ * @phpstan-method \Aws\Result listAnalyticsDashboards(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAnalyticsDashboardsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsDashboardsAsync(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listAnalyticsDataAssociations(array $args = [])
  * @phpstan-method \Aws\Result listAnalyticsDataAssociations(array{InstanceId?: string, DataSetId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAnalyticsDataAssociationsAsync(array $args = [])
@@ -2445,6 +2707,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listAnalyticsDataLakeDataSets(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAnalyticsDataLakeDataSetsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsDataLakeDataSetsAsync(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
+ * @method \Aws\Result listAnalyticsWidgets(array $args = [])
+ * @phpstan-method \Aws\Result listAnalyticsWidgets(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAnalyticsWidgetsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsWidgetsAsync(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listApprovedOrigins(array $args = [])
  * @phpstan-method \Aws\Result listApprovedOrigins(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listApprovedOriginsAsync(array $args = [])
@@ -2867,7 +3133,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listRules(array{
  *     InstanceId?: string,
  *     PublishStatus?: 'DRAFT'|'PUBLISHED',
- *     EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *     EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *     MaxResults?: int,
  *     NextToken?: string,
  *     ...,
@@ -2876,7 +3142,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listRulesAsync(array{
  *     InstanceId?: string,
  *     PublishStatus?: 'DRAFT'|'PUBLISHED',
- *     EventSourceName?: 'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
+ *     EventSourceName?: 'OnAIAgentLogAvailable'|'OnAfterCallWorkAvailable'|'OnAfterChatWorkAvailable'|'OnAlertUpdate'|'OnCaseCreate'|'OnCaseUpdate'|'OnContactEvaluationSubmit'|'OnEmailAnalysisAvailable'|'OnMetricDataUpdate'|'OnPostCallAnalysisAvailable'|'OnPostChatAnalysisAvailable'|'OnRealTimeCallAnalysisAvailable'|'OnRealTimeChatAnalysisAvailable'|'OnSalesforceCaseCreate'|'OnSchedulePublish'|'OnScheduleTimeOffRequestActivity'|'OnScheduleUpdate'|'OnSlaBreach'|'OnZendeskTicketCreate'|'OnZendeskTicketStatusUpdate',
  *     MaxResults?: int,
  *     NextToken?: string,
  *     ...,
@@ -3107,6 +3373,102 @@ use Aws\AwsClient;
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
  *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchAnalyticsDashboards(array $args = [])
+ * @phpstan-method \Aws\Result searchAnalyticsDashboards(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchAnalyticsDashboardsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchAnalyticsDashboardsAsync(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchAnalyticsWidgets(array $args = [])
+ * @phpstan-method \Aws\Result searchAnalyticsWidgets(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchAnalyticsWidgetsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchAnalyticsWidgetsAsync(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     ...,
@@ -4450,6 +4812,11 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     ContactId?: string,
  *     EvaluationFormId?: string,
+ *     ContactParticipant?: array{
+ *         ContactParticipantRole?: 'AGENT'|'AI_AGENT'|'CUSTOMER'|'CUSTOM_BOT'|'LEX_BOT'|'SYSTEM',
+ *         ContactParticipantId?: string,
+ *         ...,
+ *     },
  *     AutoEvaluationConfiguration?: array{Enabled?: bool, ...},
  *     ClientToken?: string,
  *     Tags?: array<string, string>,
@@ -4460,6 +4827,11 @@ use Aws\AwsClient;
  *     InstanceId?: string,
  *     ContactId?: string,
  *     EvaluationFormId?: string,
+ *     ContactParticipant?: array{
+ *         ContactParticipantRole?: 'AGENT'|'AI_AGENT'|'CUSTOMER'|'CUSTOM_BOT'|'LEX_BOT'|'SYSTEM',
+ *         ContactParticipantId?: string,
+ *         ...,
+ *     },
  *     AutoEvaluationConfiguration?: array{Enabled?: bool, ...},
  *     ClientToken?: string,
  *     Tags?: array<string, string>,
@@ -5009,6 +5381,200 @@ use Aws\AwsClient;
  *     ResetOrderNumber?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateAnalyticsDashboardContent(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsDashboardContent(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardContentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardContentAsync(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsDashboardMetadata(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsDashboardMetadata(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardMetadataAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardMetadataAsync(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsWidgetContent(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsWidgetContent(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetContentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetContentAsync(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsWidgetMetadata(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsWidgetMetadata(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetMetadataAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetMetadataAsync(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateAttachedFilesConfiguration(array $args = [])
  * @phpstan-method \Aws\Result updateAttachedFilesConfiguration(array{
  *     InstanceId?: string,
@@ -5390,7 +5956,11 @@ use Aws\AwsClient;
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
  *     AsDraft?: bool,
  *     ClientToken?: string,
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
  *     LanguageConfiguration?: array{
  *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
  *         ...,
@@ -5417,7 +5987,11 @@ use Aws\AwsClient;
  *     ReviewConfiguration?: array{ReviewNotificationRecipients?: list<array>, EligibilityDays?: int, ...},
  *     AsDraft?: bool,
  *     ClientToken?: string,
- *     TargetConfiguration?: array{ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER', ...},
+ *     TargetConfiguration?: array{
+ *         ContactInteractionType?: 'AGENT'|'AUTOMATED'|'CUSTOMER',
+ *         AutomatedParticipantRole?: 'AI_AGENT'|'LEX_BOT'|'SYSTEM',
+ *         ...,
+ *     },
  *     LanguageConfiguration?: array{
  *         FormLanguage?: 'af-ZA'|'am-ET'|'ar-AE'|'ar-SA'|'be-BY'|'bg-BG'|'bn-BD'|'bs-BA'|'ca-ES'|'ckb-IQ'|'ckb-IR'|'cs-CZ'|'cy-GB'|'da-DK'|'de-AT'|'de-CH'|'de-DE'|'el-GR'|'en-AB'|'en-AU'|'en-GB'|'en-IE'|'en-IN'|'en-NZ'|'en-SG'|'en-US'|'en-WL'|'en-ZA'|'es-ES'|'es-MX'|'es-US'|'et-EE'|'eu-ES'|'fa-AF'|'fa-IR'|'fi-FI'|'fr-BE'|'fr-CA'|'fr-FR'|'ga-IE'|'gl-ES'|'gu-IN'|'he-IL'|'hi-IN'|'hmn'|'hr-HR'|'ht-HT'|'hu-HU'|'hy-AM'|'id-ID'|'is-IS'|'it-IT'|'ja-JP'|'jv-ID'|'ka-GE'|'kk-KZ'|'km-KH'|'kn-IN'|'ko-KR'|'lg-UG'|'lo-LA'|'lt-LT'|'lv-LV'|'mk-MK'|'ml-IN'|'mr-IN'|'ms-MY'|'my-MM'|'ne-NP'|'nl-BE'|'nl-NL'|'no-NO'|'or-IN'|'pa-IN'|'pl-PL'|'ps-AF'|'pt-BR'|'pt-PT'|'ro-RO'|'ru-RU'|'si-LK'|'sk-SK'|'sl-SI'|'so-SO'|'sq-AL'|'sr-RS'|'su-ID'|'sv-SE'|'sw-BI'|'sw-KE'|'sw-RW'|'sw-TZ'|'sw-UG'|'ta-IN'|'te-IN'|'th-TH'|'tl-PH'|'tr-TR'|'uk-UA'|'uz-UZ'|'vi-VN'|'xh-ZA'|'yue-HK'|'zh-CN'|'zh-TW'|'zu-ZA',
  *         ...,
@@ -5544,7 +6118,7 @@ use Aws\AwsClient;
  * @method \Aws\Result updateInstanceAttribute(array $args = [])
  * @phpstan-method \Aws\Result updateInstanceAttribute(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     Value?: string,
  *     ClientToken?: string,
  *     ...,
@@ -5552,7 +6126,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise updateInstanceAttributeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateInstanceAttributeAsync(array{
  *     InstanceId?: string,
- *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
+ *     AttributeType?: 'AUTO_MUTE_AGENT_ON_HOLD'|'AUTO_RESOLVE_BEST_VOICES'|'CONTACTFLOW_LOGS'|'CONTACT_LENS'|'EARLY_MEDIA'|'ENHANCED_CHAT_MONITORING'|'ENHANCED_CONTACT_MONITORING'|'HIGH_VOLUME_OUTBOUND'|'INBOUND_CALLS'|'LIVE_SCREEN_MONITORING'|'MESSAGE_STREAMING'|'MULTI_PARTY_CHAT_CONFERENCE'|'MULTI_PARTY_CONFERENCE'|'OUTBOUND_CALLS'|'USE_CUSTOM_TTS_VOICES',
  *     Value?: string,
  *     ClientToken?: string,
  *     ...,
@@ -5956,11 +6530,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Name?: string,
  *     Description?: string,
  *     Status?: 'PUBLISHED'|'SAVED',
@@ -5975,11 +6579,41 @@ use Aws\AwsClient;
  *     Content?: string,
  *     EntryPoint?: array{
  *         Type?: 'CHAT'|'VOICE_CALL',
- *         VoiceCallEntryPointParameters?: array{SourcePhoneNumber?: string, DestinationPhoneNumber?: string, FlowId?: string, ...},
+ *         VoiceCallEntryPointParameters?: array{
+ *             SourcePhoneNumber?: string,
+ *             DestinationPhoneNumber?: string,
+ *             FlowId?: string,
+ *             TranscriptionLanguageCodes?: list<string>,
+ *             ...,
+ *         },
  *         ChatEntryPointParameters?: array{FlowId?: string, ...},
  *         ...,
  *     },
  *     InitializationData?: string,
+ *     SyntheticCustomerConfiguration?: array{
+ *         Enabled?: bool,
+ *         Persona?: array{
+ *             Name?: string,
+ *             CommunicationStyle?: 'CONCISE'|'STANDARD'|'TERSE'|'VERBOSE',
+ *             Language?: string,
+ *             Voice?: string,
+ *             VoiceEngine?: 'GENERATIVE'|'NEURAL'|'STANDARD',
+ *             DomainKnowledge?: string,
+ *             EmotionalState?: 'ANGRY'|'ANXIOUS'|'CONFUSED'|'FRUSTRATED'|'HAPPY'|'NEUTRAL',
+ *             Cooperativeness?: 'COOPERATIVE'|'NEUTRAL'|'UNCOOPERATIVE',
+ *             ...,
+ *         },
+ *         Scenario?: array{
+ *             Name?: string,
+ *             Goal?: string,
+ *             ExpectedOutcome?: string,
+ *             InitialQuery?: string,
+ *             StopConditions?: array,
+ *             KnownInputs?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     Name?: string,
  *     Description?: string,
  *     Status?: 'PUBLISHED'|'SAVED',
@@ -5993,6 +6627,7 @@ use Aws\AwsClient;
  *     TelephonyConfig?: array{Distributions?: list<array>, ...},
  *     SignInConfig?: array{Distributions?: list<array>, ...},
  *     AgentConfig?: array{Distributions?: list<array>, ...},
+ *     ChannelsConfig?: array{Distributions?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateTrafficDistributionAsync(array $args = [])
@@ -6001,6 +6636,7 @@ use Aws\AwsClient;
  *     TelephonyConfig?: array{Distributions?: list<array>, ...},
  *     SignInConfig?: array{Distributions?: list<array>, ...},
  *     AgentConfig?: array{Distributions?: list<array>, ...},
+ *     ChannelsConfig?: array{Distributions?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateUserConfig(array $args = [])
@@ -6240,8 +6876,8 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateWorkspaceVisibility(array $args = [])
- * @phpstan-method \Aws\Result updateWorkspaceVisibility(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE', ...} $args = [])
+ * @phpstan-method \Aws\Result updateWorkspaceVisibility(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE'|'PUBLIC', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE', ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateWorkspaceVisibilityAsync(array{InstanceId?: string, WorkspaceId?: string, Visibility?: 'ALL'|'ASSIGNED'|'NONE'|'PUBLIC', ...} $args = [])
  */
 class ConnectClient extends AwsClient {}

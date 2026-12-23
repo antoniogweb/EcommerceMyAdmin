@@ -36,6 +36,12 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     private $tokenProvider;
     private $credentialProvider;
 
+    /** @var bool|null Credential check result for the current selection. */
+    private $hasCredentials;
+
+    /** @var CredentialsException|null Why the credential check failed. */
+    private $credentialsError;
+
 
     public function __construct(
         callable $credentialProvider,
@@ -55,10 +61,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * signature version.  For example, based on the default auth scheme mapping,
      * if `aws.auth#sigv4` is selected, `v4` will be returned.
      *
-     * @param array $authSchemes
-     * @param $identity
-     *
-     * @return string
      * @throws UnresolvedAuthSchemeException
      */
     public function selectAuthScheme(
@@ -67,6 +69,8 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     ): string
     {
         $failureReasons = [];
+        $this->hasCredentials = null;
+        $this->credentialsError = null;
 
         foreach($authSchemes as $authScheme) {
             $normalizedAuthScheme = $this->authSchemeMap[$authScheme] ?? $authScheme;
@@ -84,17 +88,15 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
 
         throw new UnresolvedAuthSchemeException(
             'Could not resolve an authentication scheme: '
-            . implode('; ', $failureReasons)
+            . implode('; ', $failureReasons),
+            0,
+            $this->credentialsError
         );
     }
 
     /**
      * Determines compatibility based on either Identity or the availability
      * of the CRT extension.
-     *
-     * @param $authScheme
-     *
-     * @return bool
      */
     private function isCompatibleAuthScheme($authScheme): bool
     {
@@ -114,10 +116,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     /**
      * Provides incompatibility messages in the event an incompatible auth scheme
      * is encountered.
-     *
-     * @param $authScheme
-     *
-     * @return string
      */
     private function getIncompatibilityMessage($authScheme): string
     {
@@ -135,29 +133,29 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
         }
     }
 
-    /**
-     * @return bool
-     */
     private function hasAwsCredentialIdentity(): bool
     {
+        // Several schemes need credentials; fetch them once per selection.
+        if ($this->hasCredentials !== null) {
+            return $this->hasCredentials;
+        }
+
         $fn = $this->credentialProvider;
         $result = $fn();
 
         if ($result instanceof PromiseInterface) {
             try {
                 $resolved = $result->wait();
-                return $resolved instanceof AwsCredentialIdentity;
+                return $this->hasCredentials = $resolved instanceof AwsCredentialIdentity;
             } catch (CredentialsException $e) {
-                return false;
+                $this->credentialsError = $e;
+                return $this->hasCredentials = false;
             }
         }
 
-        return $result instanceof AwsCredentialIdentity;
+        return $this->hasCredentials = $result instanceof AwsCredentialIdentity;
     }
 
-    /**
-     * @return bool
-     */
     private function hasBearerTokenIdentity(): bool
     {
         if ($this->tokenProvider) {

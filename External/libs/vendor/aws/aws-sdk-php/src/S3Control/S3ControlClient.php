@@ -20,7 +20,7 @@ use GuzzleHttp\Promise\PromiseInterface;
  *     AccountId?: string,
  *     AccessGrantsLocationId?: string,
  *     AccessGrantsLocationConfiguration?: array{S3SubPrefix?: string, ...},
- *     Grantee?: array{GranteeType?: 'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM', GranteeIdentifier?: string, ...},
+ *     Grantee?: array{GranteeType?: 'ATTRIBUTE'|'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM', GranteeIdentifier?: string, ...},
  *     Permission?: 'READ'|'READWRITE'|'WRITE',
  *     ApplicationArn?: string,
  *     S3PrefixType?: 'Object',
@@ -32,7 +32,7 @@ use GuzzleHttp\Promise\PromiseInterface;
  *     AccountId?: string,
  *     AccessGrantsLocationId?: string,
  *     AccessGrantsLocationConfiguration?: array{S3SubPrefix?: string, ...},
- *     Grantee?: array{GranteeType?: 'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM', GranteeIdentifier?: string, ...},
+ *     Grantee?: array{GranteeType?: 'ATTRIBUTE'|'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM', GranteeIdentifier?: string, ...},
  *     Permission?: 'READ'|'READWRITE'|'WRITE',
  *     ApplicationArn?: string,
  *     S3PrefixType?: 'Object',
@@ -646,7 +646,7 @@ use GuzzleHttp\Promise\PromiseInterface;
  *     AccountId?: string,
  *     NextToken?: string,
  *     MaxResults?: int,
- *     GranteeType?: 'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM',
+ *     GranteeType?: 'ATTRIBUTE'|'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM',
  *     GranteeIdentifier?: string,
  *     Permission?: 'READ'|'READWRITE'|'WRITE',
  *     GrantScope?: string,
@@ -658,7 +658,7 @@ use GuzzleHttp\Promise\PromiseInterface;
  *     AccountId?: string,
  *     NextToken?: string,
  *     MaxResults?: int,
- *     GranteeType?: 'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM',
+ *     GranteeType?: 'ATTRIBUTE'|'DIRECTORY_GROUP'|'DIRECTORY_USER'|'IAM',
  *     GranteeIdentifier?: string,
  *     Permission?: 'READ'|'READWRITE'|'WRITE',
  *     GrantScope?: string,
@@ -1108,8 +1108,6 @@ class S3ControlClient extends AwsClient
      *   Can be enabled or disabled on individual operations by setting
      *   '@use_dual_stack_endpoint\' to true or false. Note:
      *   you cannot use it together with an accelerate endpoint.
-     *
-     * @param array $args
      */
     public function __construct(array $args)
     {
@@ -1127,9 +1125,7 @@ class S3ControlClient extends AwsClient
                         'use_arn_region' => $this->getConfig('use_arn_region'),
                         'dual_stack' =>
                             $this->getConfig('use_dual_stack_endpoint')->isUseDualStackEndpoint(),
-                        'endpoint' => isset($args['endpoint'])
-                            ? $args['endpoint']
-                            : null,
+                        'endpoint' => $args['endpoint'] ?? null,
                         'use_fips_endpoint' => $this->getConfig('use_fips_endpoint'),
                     ],
                     $this->isUseEndpointV2()

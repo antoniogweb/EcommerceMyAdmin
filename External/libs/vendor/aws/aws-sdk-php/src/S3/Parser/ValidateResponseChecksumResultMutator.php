@@ -9,6 +9,7 @@ use Aws\PhpHash;
 use Aws\ResultInterface;
 use Aws\S3\CalculatesChecksumTrait;
 use Aws\S3\Exception\S3Exception;
+use GuzzleHttp\Psr7\InflateStream;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
@@ -29,27 +30,27 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     /** @var array $api */
     private $config;
 
-    /**
-     * @param Service $api
-     * @param array $config
-     */
     public function __construct(Service $api, array $config = [])
     {
         $this->api = $api;
         $this->config = $config;
     }
 
-    /**
-     * @param ResultInterface $result
-     * @param CommandInterface|null $command
-     * @param ResponseInterface|null $response
-     *
-     * @return ResultInterface
-     */
     public function __invoke(
         ResultInterface $result,
         ?CommandInterface $command = null,
         ?ResponseInterface $response = null
+    ): ResultInterface
+    {
+        $result = $this->validate($result, $command, $response);
+
+        return $this->inflateBody($result, $command, $response);
+    }
+
+    private function validate(
+        ResultInterface $result,
+        CommandInterface $command,
+        ResponseInterface $response
     ): ResultInterface
     {
         $operation = $this->api->getOperation($command->getName());
@@ -101,7 +102,9 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             'checksum' => $checksumToValidate,
             'checksumHeaderValue' => $checksumHeaderValue,
         ];
-        if ($this->isMultipartGetObject($command, $checksumValidationInfo)) {
+        if ($this->isMultipartGetObject($command, $checksumValidationInfo)
+            || $this->isDecodedResponse($command, $response)
+        ) {
             return $result;
         }
 
@@ -137,14 +140,34 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param StreamInterface $stream
-     * @param string $checksum
-     * @param string $checksumHeaderValue
-     * @param CommandInterface $command
-     * @param ResultInterface $result
-     *
-     * @return StreamInterface
+     * Wraps the validated raw body so callers still receive decoded content.
      */
+    private function inflateBody(
+        ResultInterface $result,
+        CommandInterface $command,
+        ResponseInterface $response
+    ): ResultInterface
+    {
+        if (empty($command['@context']['inflate_response_body'])) {
+            return $result;
+        }
+
+        $encoding = strtolower(trim($response->getHeaderLine('Content-Encoding')));
+        if (!in_array($encoding, ['gzip', 'x-gzip', 'deflate'], true)) {
+            return $result;
+        }
+
+        $payloadMember = $this->api->getOperation($command->getName())
+            ->getOutput()['payload'] ?? null;
+        if ($payloadMember !== null
+            && $result[$payloadMember] instanceof StreamInterface
+        ) {
+            $result[$payloadMember] = new InflateStream($result[$payloadMember]);
+        }
+
+        return $result;
+    }
+
     private function createChecksumValidatingStream(
         StreamInterface $stream,
         string $checksum,
@@ -166,7 +189,7 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
                 $checksumHeaderValue,
                 $command,
                 $result
-            ) {
+            ): void {
                 $checksumMatches = hash_equals(
                     $checksumHeaderValue,
                     $calculatedChecksumValue
@@ -184,9 +207,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param $checksumPriority
-     * @param ResponseInterface $response
-     *
      * @return string
      */
     private function chooseChecksumHeaderToValidate(
@@ -204,13 +224,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         return null;
     }
 
-    /**
-     * @param string $mode
-     * @param string $checksumModeEnabled
-     * @param array $responseAlgorithms
-     *
-     * @return bool
-     */
     private function shouldSkipValidation(
         string $mode,
         string $checksumModeEnabled,
@@ -231,12 +244,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             : array_slice(self::$supportedAlgorithms, 1);
     }
 
-    /**
-     * @param CommandInterface $command
-     * @param array $checksumValidationInfo
-     *
-     * @return bool
-     */
     private function isMultipartGetObject(
         CommandInterface $command,
         array $checksumValidationInfo
@@ -253,7 +260,22 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         $endOfChecksum = substr($headerValue, $lastDashPos + 1);
 
         return is_numeric($endOfChecksum)
-            && (int) $endOfChecksum > 1
-            && (int) $endOfChecksum < 10000;
+            && (int) $endOfChecksum >= 1
+            && (int) $endOfChecksum <= 10000;
+    }
+
+    private function isDecodedResponse(
+        CommandInterface $command,
+        ResponseInterface $response
+    ): bool
+    {
+        $encoding = $response->getHeaderLine('x-encoded-content-encoding')
+            ?: $response->getHeaderLine('Content-Encoding');
+        if (in_array(strtolower($encoding), ['', 'identity'], true)) {
+            return false;
+        }
+
+        return $response->hasHeader('x-encoded-content-encoding')
+            || ($command['@http']['decode_content'] ?? true) !== false;
     }
 }

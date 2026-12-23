@@ -69,9 +69,11 @@ trait MultipartUploadingTrait
         $partData['PartNumber'] = $command['PartNumber'];
         $partData['ETag'] = $this->extractETag($result);
         $commandName = $command->getName();
-        $checksumResult = $commandName === 'UploadPart'
-            ? $result
-            : $result[$commandName . 'Result'];
+        // UploadPart returns the part checksum as a top-level member, while
+        // UploadPartCopy nests it (like the ETag) under CopyPartResult.
+        $checksumResult = $commandName === 'UploadPartCopy'
+            ? $result['CopyPartResult']
+            : $result;
 
         if (isset($command['ChecksumAlgorithm'])) {
             $checksumMemberName = 'Checksum' . strtoupper($command['ChecksumAlgorithm']);
@@ -93,7 +95,7 @@ trait MultipartUploadingTrait
     protected function getCompleteParams()
     {
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
 
         $params['MultipartUpload'] = [
             'Parts' => $this->getState()->getUploadedParts()
@@ -127,7 +129,7 @@ trait MultipartUploadingTrait
     protected function getInitiateParams()
     {
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
 
         if (isset($config['acl'])) {
             $params['ACL'] = $config['acl'];
@@ -167,9 +169,6 @@ trait MultipartUploadingTrait
      *
      * Shared between MultipartUpload (where callers may pass a Tagging string
      * via params) and MultipartCopy's tags_directive=REPLACE path.
-     *
-     * @param string $tagging
-     * @return array
      */
     protected static function parseTaggingQueryString(string $tagging): array
     {

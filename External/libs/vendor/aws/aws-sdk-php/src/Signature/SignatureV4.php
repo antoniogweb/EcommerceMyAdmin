@@ -89,6 +89,25 @@ class SignatureV4 implements SignatureInterface
         ];
     }
 
+    /**
+     * Headers that must stay request headers (signed via X-Amz-SignedHeaders)
+     * and must never be hoisted into a presigned URL's query string, because
+     * their values are secret (SSE-C customer keys) or derived from a secret.
+     *
+     * @return array
+     */
+    protected function getPresignHeaderQueryExemptList()
+    {
+        return [
+            'x-amz-server-side-encryption-customer-algorithm'             => true,
+            'x-amz-server-side-encryption-customer-key'                   => true,
+            'x-amz-server-side-encryption-customer-key-md5'               => true,
+            'x-amz-copy-source-server-side-encryption-customer-algorithm' => true,
+            'x-amz-copy-source-server-side-encryption-customer-key'       => true,
+            'x-amz-copy-source-server-side-encryption-customer-key-md5'   => true,
+        ];
+    }
+
 
     /**
      * @param string $service Service name to use when signing
@@ -101,7 +120,7 @@ class SignatureV4 implements SignatureInterface
     {
         $this->service = $service;
         $this->region = $region;
-        $this->unsigned = isset($options['unsigned-body']) ? $options['unsigned-body'] : false;
+        $this->unsigned = $options['unsigned-body'] ?? false;
         $this->useV4a = isset($options['use_v4a']) && $options['use_v4a'] === true;
     }
 
@@ -121,7 +140,7 @@ class SignatureV4 implements SignatureInterface
         if ($token = $credentials->getSecurityToken()) {
             $parsed['headers']['X-Amz-Security-Token'] = [$token];
         }
-        $service = isset($signingService) ? $signingService : $this->service;
+        $service = $signingService ?? $this->service;
 
         if ($this->useV4a) {
             return $this->signWithV4a($credentials, $request, $service);
@@ -156,7 +175,6 @@ class SignatureV4 implements SignatureInterface
      * Get the headers that were used to pre-sign the request.
      * Used for the X-Amz-SignedHeaders header.
      *
-     * @param array $headers
      * @return array
      */
     private function getPresignHeaders(array $headers)
@@ -315,7 +333,6 @@ class SignatureV4 implements SignatureInterface
     }
 
     /**
-     * @param array  $parsedRequest
      * @param string $payload Hash of the request payload
      * @return array Returns an array of context information
      */
@@ -370,11 +387,11 @@ class SignatureV4 implements SignatureInterface
         });
         foreach ($query as $k => $v) {
             if (!is_array($v)) {
-                $qs .= rawurlencode($k) . '=' . rawurlencode($v !== null ? $v : '') . '&';
+                $qs .= rawurlencode($k) . '=' . rawurlencode($v ?? '') . '&';
             } else {
                 sort($v, SORT_STRING);
                 foreach ($v as $value) {
-                    $qs .= rawurlencode($k) . '=' . rawurlencode($value !== null ? $value : '') . '&';
+                    $qs .= rawurlencode($k) . '=' . rawurlencode($value ?? '') . '&';
                 }
             }
         }
@@ -458,19 +475,32 @@ class SignatureV4 implements SignatureInterface
     private function moveHeadersToQuery(array $parsedRequest)
     {
         $presignDenyList = $this->getPresignHeaderDenyList();
+        $queryExempt = $this->getPresignHeaderQueryExemptList();
         $blacklist = $this->getHeaderBlacklist() + $presignDenyList;
 
         foreach ($parsedRequest['headers'] as $name => $header) {
             $lname = strtolower($name);
             // Move x-amz-* headers into the query string, but skip those that
-            // must not appear in presigned URLs (e.g. x-amz-user-agent).
-            if (substr($lname, 0, 5) == 'x-amz' && !isset($presignDenyList[$lname])) {
+            // must not appear in presigned URLs (e.g. x-amz-user-agent), and
+            // those that must stay signed request headers (e.g. SSE-C keys).
+            if (substr($lname, 0, 5) == 'x-amz'
+                && !isset($presignDenyList[$lname])
+                && !isset($queryExempt[$lname])
+            ) {
                 $parsedRequest['query'][$name] = $header;
             }
             if (isset($blacklist[$lname])
                 || $lname === strtolower(self::AMZ_CONTENT_SHA256_HEADER)
             ) {
                 unset($parsedRequest['headers'][$name]);
+            }
+        }
+
+        // Never carry query-exempt values in the query string, even when the
+        // incoming request URI already held them.
+        foreach (array_keys($parsedRequest['query']) as $qk) {
+            if (isset($queryExempt[strtolower((string) $qk)])) {
+                unset($parsedRequest['query'][$qk]);
             }
         }
 
@@ -570,10 +600,6 @@ class SignatureV4 implements SignatureInterface
     }
 
     /**
-     * @param CredentialsInterface $credentials
-     * @param RequestInterface $request
-     * @param $signingService
-     * @param SigningConfigAWS|null $signingConfig
      * @return RequestInterface
      */
     protected function signWithV4a(

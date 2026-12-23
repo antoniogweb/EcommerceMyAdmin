@@ -28,7 +28,6 @@ abstract class RestSerializer
 {
     use EndpointV2SerializerTrait;
 
-    /** @var Service */
     private Service $api;
 
     /** @var Uri */
@@ -463,11 +462,6 @@ abstract class RestSerializer
 
     /**
      * Expands `requestUri` members from the precompiled template parts.
-     *
-     * @param Plan $plan
-     * @param array $args
-     *
-     * @return string
      */
     private function expandUriTemplate(Plan $plan, array $args): string
     {
@@ -502,9 +496,6 @@ abstract class RestSerializer
     /**
      * Checks for path-like key names. If detected, traditional
      * URI resolution is bypassed.
-     *
-     * @param string $key
-     * @return bool
      */
     private function shouldPreservePath(string $key): bool
     {
@@ -526,12 +517,6 @@ abstract class RestSerializer
         return false;
     }
 
-    /**
-     * @param string $relativeUri
-     * @param array $opts
-     *
-     * @return UriInterface
-     */
     private function resolveUri(string $relativeUri, array $opts): UriInterface
     {
         $basePath = $this->endpoint->getPath();
@@ -564,15 +549,38 @@ abstract class RestSerializer
             }
         }
 
+        // A reference beginning with "//" is a network-path reference
+        // (RFC 3986 section 4.2) whose first segment would replace the
+        // endpoint's authority. Values bound into greedy labels can produce
+        // one, so keep the endpoint's authority and treat it as a literal path.
+        if (str_starts_with($relativeUri, '//')) {
+            return $this->buildLiteralPathUri($relativeUri);
+        }
+
         return UriResolver::resolve($this->endpoint, new Uri($relativeUri));
     }
 
     /**
-     * @param $query
-     * @param $relativeUri
-     *
-     * @return string
+     * Builds a URI on the endpoint's authority, using the given reference
+     * as a literal path and query rather than resolving it.
      */
+    private function buildLiteralPathUri(string $relativeUri): UriInterface
+    {
+        $parts = explode('?', $relativeUri, 2);
+        $path = $parts[0];
+        $query = $parts[1] ?? '';
+        $basePath = $this->endpoint->getPath();
+
+        if ($basePath !== '' && $basePath !== '/') {
+            $path = $basePath . $path;
+        }
+
+        return $this->endpoint
+            ->withPath($path)
+            ->withQuery($query)
+            ->withFragment('');
+    }
+
     private function appendQuery($query, $relativeUri): string
     {
         $append = Psr7\Query::build($query);
@@ -580,12 +588,6 @@ abstract class RestSerializer
             . (str_contains($relativeUri, '?') ? "&{$append}" : "?{$append}");
     }
 
-    /**
-     * @param DateTimeInterface|string|int|float $value
-     * @param string $timestampFormat
-     *
-     * @return string
-     */
     private function formatTimestamp(
         DateTimeInterface|string|int|float $value,
         string $timestampFormat
@@ -594,11 +596,6 @@ abstract class RestSerializer
         return TimestampShape::formatAsString($value, $timestampFormat);
     }
 
-    /**
-     * @param $value
-     *
-     * @return string
-     */
     private function formatBoolean($value): string
     {
         return $value ? 'true' : 'false';

@@ -13,7 +13,7 @@
         "hubspot/api-client": "^10.3",
         "getbrevo/brevo-php": "1.x.x",
         "aws/aws-sdk-php": "^3.309",
-        "openai-php/client": "^0.19.0",
+        "openai-php/client": ">=0.22.0 <1.0.0",
         "donatj/phpuseragentparser": "^1.10",
         "satispay/gbusiness-api-php-sdk": "dev-openssl-only as 1.4.1",
         "geoip2/geoip2": "^3.2.0",

@@ -63,6 +63,9 @@ class InstanceProfileProvider
     /** @var array */
     private $config;
 
+    /** @var bool */
+    private $legacyStaticStability = true;
+
     /**
      * The constructor accepts the following options:
      *
@@ -98,6 +101,21 @@ class InstanceProfileProvider
     }
 
     /**
+     * Returns a copy without the provider's own static stability, for use under
+     * memoize(). The copy doesn't reuse previous credentials or extend expired
+     * ones. memoize() keeps the cached credentials and backs off instead.
+     *
+     * @internal
+     */
+    public function withRefreshLifecycle(): self
+    {
+        $provider = clone $this;
+        $provider->legacyStaticStability = false;
+
+        return $provider;
+    }
+
+    /**
      * Loads instance profile credentials.
      *
      * @return PromiseInterface
@@ -105,6 +123,12 @@ class InstanceProfileProvider
     public function __invoke($previousCredentials = null)
     {
         $this->attempts = 0;
+        // Under memoize(), the cached credentials are kept there, so this
+        // provider doesn't fall back to them.
+        if (!$this->legacyStaticStability) {
+            $previousCredentials = null;
+        }
+
         return Promise\Coroutine::of(function () use ($previousCredentials) {
 
             // Retrieve token or switch out of secure mode
@@ -198,14 +222,15 @@ class InstanceProfileProvider
                         )
                     );
                 } catch (TransferException $e) {
-                    // 401 indicates insecure flow not supported, switch to
-                    // attempting secure mode for subsequent calls
                     if (($this->getExceptionStatusCode($e) === 500
                             || strpos($e->getMessage(), "cURL error 28") !== false)
                         && $previousCredentials instanceof Credentials
                     ) {
                         goto generateCredentials;
-                    } elseif (!empty($this->getExceptionStatusCode($e))
+                    }
+                    // A 401 indicates the insecure flow is not supported, so
+                    // switch to secure mode for subsequent calls.
+                    if (!empty($this->getExceptionStatusCode($e))
                         && $this->getExceptionStatusCode($e) === 401
                     ) {
                         $this->secureMode = true;
@@ -233,7 +258,9 @@ class InstanceProfileProvider
                 );
             }
 
-            if ($credentials->isExpired()) {
+            // Used directly, extend expired credentials as before. Under
+            // memoize(), it backs off instead.
+            if ($this->legacyStaticStability && $credentials->isExpired()) {
                 $credentials->extendExpiration();
             }
 
@@ -270,16 +297,18 @@ class InstanceProfileProvider
         }
 
         return $fn($request, ['timeout' => $this->timeout])
-            ->then(function (ResponseInterface $response) {
+            ->then(function (ResponseInterface $response): string {
                 return (string) $response->getBody();
-            })->otherwise(function (array $reason) {
+            })->otherwise(function (array $reason): void {
                 $reason = $reason['exception'];
                 if ($reason instanceof TransferException) {
                     throw $reason;
                 }
                 $msg = $reason->getMessage();
                 throw new CredentialsException(
-                    $this->createErrorMessage($msg)
+                    $this->createErrorMessage($msg),
+                    0,
+                    $reason
                 );
             });
     }
@@ -299,7 +328,7 @@ class InstanceProfileProvider
         if ($isRetryable && $this->attempts < $this->retries) {
             sleep((int) pow(1.2, $this->attempts));
         } else {
-            throw new CredentialsException($message);
+            throw new CredentialsException($message, 0, $e);
         }
     }
 
@@ -342,8 +371,6 @@ class InstanceProfileProvider
      * - From environment: "AWS_EC2_METADATA_V1_DISABLED".
      * - From config file: aws_ec2_metadata_v1_disabled
      * - Defaulted to false
-     *
-     * @return bool
      */
     private function shouldFallbackToIMDSv1(): bool
     {
@@ -367,8 +394,6 @@ class InstanceProfileProvider
      * will be used.
      * Example: if endpoint_mode is resolved to be IPv4 and the endpoint is not provided
      * then, the endpoint to be used will be http://169.254.169.254.
-     *
-     * @return string
      */
     private function resolveEndpoint(): string
     {
@@ -399,8 +424,6 @@ class InstanceProfileProvider
      * - endpoint = http://169.254.169.254
      * If endpoint_mode is resolved as IPv6 then:
      * - endpoint = http://[fd00:ec2::254]
-     *
-     * @return string
      */
     private function getDefaultEndpoint(): string
     {
@@ -418,8 +441,6 @@ class InstanceProfileProvider
     /**
      * Resolves the endpoint mode to be considered when resolving the default
      * metadata service endpoint.
-     *
-     * @return string
      */
     private function resolveEndpointMode(): string
     {

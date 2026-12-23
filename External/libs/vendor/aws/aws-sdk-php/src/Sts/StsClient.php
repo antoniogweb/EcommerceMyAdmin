@@ -125,6 +125,10 @@ use Aws\Sts\RegionalEndpoints\ConfigurationProvider;
  * @phpstan-method \Aws\Result getCallerIdentity(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getCallerIdentityAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getCallerIdentityAsync(array{...} $args = [])
+ * @method \Aws\Result getCertificate(array $args = [])
+ * @phpstan-method \Aws\Result getCertificate(array{CertificateSigningRequest?: string, MaxDurationSeconds?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getCertificateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getCertificateAsync(array{CertificateSigningRequest?: string, MaxDurationSeconds?: int, ...} $args = [])
  * @method \Aws\Result getDelegatedAccessToken(array $args = [])
  * @phpstan-method \Aws\Result getDelegatedAccessToken(array{TradeInToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDelegatedAccessTokenAsync(array $args = [])
@@ -169,6 +173,10 @@ use Aws\Sts\RegionalEndpoints\ConfigurationProvider;
  * @phpstan-method \Aws\Result getSessionToken(array{DurationSeconds?: int, SerialNumber?: string, TokenCode?: string, MinimumSessionTokenSize?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getSessionTokenAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getSessionTokenAsync(array{DurationSeconds?: int, SerialNumber?: string, TokenCode?: string, MinimumSessionTokenSize?: int, ...} $args = [])
+ * @method \Aws\Result getTrustBundles(array $args = [])
+ * @phpstan-method \Aws\Result getTrustBundles(array{ProviderArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getTrustBundlesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getTrustBundlesAsync(array{ProviderArn?: string, ...} $args = [])
  * @method \Aws\Result getWebIdentityToken(array $args = [])
  * @phpstan-method \Aws\Result getWebIdentityToken(array{
  *     Audience?: list<string>,
@@ -177,6 +185,7 @@ use Aws\Sts\RegionalEndpoints\ConfigurationProvider;
  *     Scope?: string,
  *     SubjectMode?: 'AWSIdentity'|'OriginIdentity',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TokenType?: 'AWSIdentity'|'JWT_SVID',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getWebIdentityTokenAsync(array $args = [])
@@ -187,6 +196,25 @@ use Aws\Sts\RegionalEndpoints\ConfigurationProvider;
  *     Scope?: string,
  *     SubjectMode?: 'AWSIdentity'|'OriginIdentity',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TokenType?: 'AWSIdentity'|'JWT_SVID',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result issueWorkloadIdentityContext(array $args = [])
+ * @phpstan-method \Aws\Result issueWorkloadIdentityContext(array{
+ *     WorkloadIdentityTemplateArn?: string,
+ *     AttestationDocument?: string,
+ *     TargetRoleArn?: string,
+ *     DurationSeconds?: int,
+ *     SessionDurationSeconds?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise issueWorkloadIdentityContextAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise issueWorkloadIdentityContextAsync(array{
+ *     WorkloadIdentityTemplateArn?: string,
+ *     AttestationDocument?: string,
+ *     TargetRoleArn?: string,
+ *     DurationSeconds?: int,
+ *     SessionDurationSeconds?: int,
  *     ...,
  * } $args = [])
  */
@@ -209,8 +237,6 @@ class StsClient extends AwsClient
      *   `regional`, or an associative array with the following keys:
      *   endpoint_types (string)  Set to `legacy` or `regional`, defaults to
      *   `legacy`
-     *
-     * @param array $args
      */
     public function __construct(array $args)
     {
@@ -298,7 +324,7 @@ class StsClient extends AwsClient
         return new Credentials(
             $credentials['AccessKeyId'],
             $credentials['SecretAccessKey'],
-            isset($credentials['SessionToken']) ? $credentials['SessionToken'] : null,
+            $credentials['SessionToken'] ?? null,
             $expiration,
             $accountId,
             $source

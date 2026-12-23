@@ -69,10 +69,27 @@ use Aws\AwsClient;
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
  *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         agentspace?: array{
+ *             targetAgentSpaceArn?: string,
+ *             relationshipType?: 'consumer'|'dependency'|'lead'|'member',
+ *             targetAgentSpaceName?: string,
+ *             targetAgentSpaceDescription?: string,
+ *             ...,
+ *         },
  *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise associateServiceAsync(array $args = [])
@@ -139,10 +156,27 @@ use Aws\AwsClient;
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
  *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         agentspace?: array{
+ *             targetAgentSpaceArn?: string,
+ *             relationshipType?: 'consumer'|'dependency'|'lead'|'member',
+ *             targetAgentSpaceName?: string,
+ *             targetAgentSpaceDescription?: string,
+ *             ...,
+ *         },
  *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result createAgentSpace(array $args = [])
@@ -599,14 +633,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listServices(array{
  *     maxResults?: int,
  *     nextToken?: string,
- *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
+ *     filterServiceType?: 'agentspace'|'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listServicesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listServicesAsync(array{
  *     maxResults?: int,
  *     nextToken?: string,
- *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
+ *     filterServiceType?: 'agentspace'|'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
  *     ...,
  * } $args = [])
  * @method \Aws\Result listTagsForResource(array $args = [])
@@ -623,7 +657,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listWebhooksAsync(array{agentSpaceId?: string, associationId?: string, ...} $args = [])
  * @method \Aws\Result registerService(array $args = [])
  * @phpstan-method \Aws\Result registerService(array{
- *     service?: 'azureidentity'|'dynatrace'|'eventChannel'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow',
+ *     service?: 'agentspace'|'azureidentity'|'dynatrace'|'eventChannel'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow',
  *     serviceDetails?: array{
  *         dynatrace?: array{accountUrn?: string, authorizationConfig?: array, ...},
  *         servicenow?: array{instanceUrl?: string, authorizationConfig?: array, ...},
@@ -645,6 +679,7 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
  *         remoteagent?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
  *         remoteagentsigv4?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
+ *         agentspace?: array{assumableRoleArn?: string, ...},
  *         ...,
  *     },
  *     kmsKeyArn?: string,
@@ -657,7 +692,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise registerServiceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise registerServiceAsync(array{
- *     service?: 'azureidentity'|'dynatrace'|'eventChannel'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow',
+ *     service?: 'agentspace'|'azureidentity'|'dynatrace'|'eventChannel'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow',
  *     serviceDetails?: array{
  *         dynatrace?: array{accountUrn?: string, authorizationConfig?: array, ...},
  *         servicenow?: array{instanceUrl?: string, authorizationConfig?: array, ...},
@@ -679,6 +714,7 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
  *         remoteagent?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
  *         remoteagentsigv4?: array{name?: string, endpoint?: string, description?: string, authorizationConfig?: array, ...},
+ *         agentspace?: array{assumableRoleArn?: string, ...},
  *         ...,
  *     },
  *     kmsKeyArn?: string,
@@ -899,10 +935,27 @@ use Aws\AwsClient;
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
  *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         agentspace?: array{
+ *             targetAgentSpaceArn?: string,
+ *             relationshipType?: 'consumer'|'dependency'|'lead'|'member',
+ *             targetAgentSpaceName?: string,
+ *             targetAgentSpaceDescription?: string,
+ *             ...,
+ *         },
  *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAssociationAsync(array $args = [])
@@ -969,10 +1022,27 @@ use Aws\AwsClient;
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
  *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         agentspace?: array{
+ *             targetAgentSpaceArn?: string,
+ *             relationshipType?: 'consumer'|'dependency'|'lead'|'member',
+ *             targetAgentSpaceName?: string,
+ *             targetAgentSpaceDescription?: string,
+ *             ...,
+ *         },
  *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateBacklogTask(array $args = [])
