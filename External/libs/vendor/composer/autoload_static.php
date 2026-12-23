@@ -25,23 +25,23 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
     );
 
     public static $prefixLengthsPsr4 = array (
-        's' =>
+        's' => 
         array (
             'setasign\\Fpdi\\' => 14,
         ),
-        'p' =>
+        'p' => 
         array (
             'phpseclib3\\' => 11,
         ),
-        'd' =>
+        'd' => 
         array (
             'donatj\\UserAgent\\' => 17,
         ),
-        'Z' =>
+        'Z' => 
         array (
             'ZipStream\\' => 10,
         ),
-        'S' =>
+        'S' => 
         array (
             'Symfony\\Polyfill\\Php80\\' => 23,
             'Symfony\\Polyfill\\Mbstring\\' => 26,
@@ -50,7 +50,7 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
             'Sendpulse\\RestApi\\' => 18,
             'SatispayGBusiness\\' => 18,
         ),
-        'P' =>
+        'P' => 
         array (
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
@@ -63,11 +63,11 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
             'ParagonIE\\ConstantTime\\' => 23,
             'PHPMailer\\PHPMailer\\' => 20,
         ),
-        'O' =>
+        'O' => 
         array (
             'OpenAI\\' => 7,
         ),
-        'M' =>
+        'M' => 
         array (
             'Mpdf\\PsrLogAwareTrait\\' => 22,
             'Mpdf\\PsrHttpMessageShim\\' => 24,
@@ -79,15 +79,11 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
             'MatthiasMullie\\Minify\\' => 22,
             'Matrix\\' => 7,
         ),
-        'K' =>
-        array (
-            'Karriere\\PdfMerge\\' => 18,
-        ),
-        'J' =>
+        'J' => 
         array (
             'JmesPath\\' => 9,
         ),
-        'H' =>
+        'H' => 
         array (
             'Hubspot\\Tests\\' => 14,
             'HubSpot\\Client\\' => 15,
@@ -98,25 +94,25 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
             'Http\\Client\\' => 12,
             'Http\\Adapter\\Guzzle7\\' => 21,
         ),
-        'G' =>
+        'G' => 
         array (
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
             'GeoIp2\\' => 7,
         ),
-        'F' =>
+        'F' => 
         array (
             'Facebook\\' => 9,
         ),
-        'D' =>
+        'D' => 
         array (
             'Doctrine\\Instantiator\\' => 22,
             'Detection\\' => 10,
             'DeepCopy\\' => 9,
             'Ddeboer\\Vatin\\' => 14,
         ),
-        'C' =>
+        'C' => 
         array (
             'Composer\\Pcre\\' => 14,
             'Composer\\CaBundle\\' => 18,
@@ -136,11 +132,11 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
             'Com\\Tecnick\\Color\\' => 18,
             'Com\\Tecnick\\Barcode\\' => 20,
         ),
-        'B' =>
+        'B' => 
         array (
             'Brevo\\Client\\' => 13,
         ),
-        'A' =>
+        'A' => 
         array (
             'Aws\\' => 4,
             'Amnuts\\' => 7,
@@ -148,289 +144,285 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
     );
 
     public static $prefixDirsPsr4 = array (
-        'setasign\\Fpdi\\' =>
+        'setasign\\Fpdi\\' => 
         array (
             0 => __DIR__ . '/..' . '/setasign/fpdi/src',
         ),
-        'phpseclib3\\' =>
+        'phpseclib3\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib',
         ),
-        'donatj\\UserAgent\\' =>
+        'donatj\\UserAgent\\' => 
         array (
             0 => __DIR__ . '/..' . '/donatj/phpuseragentparser/src/UserAgent',
         ),
-        'ZipStream\\' =>
+        'ZipStream\\' => 
         array (
             0 => __DIR__ . '/..' . '/maennchen/zipstream-php/src',
         ),
-        'Symfony\\Polyfill\\Php80\\' =>
+        'Symfony\\Polyfill\\Php80\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' =>
+        'Symfony\\Polyfill\\Mbstring\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Ctype\\' =>
+        'Symfony\\Polyfill\\Ctype\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
         ),
-        'Symfony\\Component\\Filesystem\\' =>
+        'Symfony\\Component\\Filesystem\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/filesystem',
         ),
-        'Sendpulse\\RestApi\\' =>
+        'Sendpulse\\RestApi\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendpulse/rest-api/src',
         ),
-        'SatispayGBusiness\\' =>
+        'SatispayGBusiness\\' => 
         array (
             0 => __DIR__ . '/..' . '/satispay/gbusiness-api-php-sdk/src',
         ),
-        'Psr\\SimpleCache\\' =>
+        'Psr\\SimpleCache\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' =>
+        'Psr\\Log\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
         ),
-        'Psr\\Http\\Message\\' =>
+        'Psr\\Http\\Message\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' =>
+        'Psr\\Http\\Client\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'PhpParser\\' =>
+        'PhpParser\\' => 
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
-        'PhpOffice\\PhpWord\\' =>
+        'PhpOffice\\PhpWord\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpword/src/PhpWord',
         ),
-        'PhpOffice\\PhpSpreadsheet\\' =>
+        'PhpOffice\\PhpSpreadsheet\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpoffice/phpspreadsheet/src/PhpSpreadsheet',
         ),
-        'PhpOffice\\Math\\' =>
+        'PhpOffice\\Math\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpoffice/math/src/Math',
         ),
-        'ParagonIE\\ConstantTime\\' =>
+        'ParagonIE\\ConstantTime\\' => 
         array (
             0 => __DIR__ . '/..' . '/paragonie/constant_time_encoding/src',
         ),
-        'PHPMailer\\PHPMailer\\' =>
+        'PHPMailer\\PHPMailer\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
-        'OpenAI\\' =>
+        'OpenAI\\' => 
         array (
             0 => __DIR__ . '/..' . '/openai-php/client/src',
         ),
-        'Mpdf\\PsrLogAwareTrait\\' =>
+        'Mpdf\\PsrLogAwareTrait\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src',
         ),
-        'Mpdf\\PsrHttpMessageShim\\' =>
+        'Mpdf\\PsrHttpMessageShim\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-http-message-shim/src',
         ),
-        'Mpdf\\' =>
+        'Mpdf\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/mpdf/src',
         ),
-        'MaxMind\\WebService\\' =>
+        'MaxMind\\WebService\\' => 
         array (
             0 => __DIR__ . '/..' . '/maxmind/web-service-common/src/WebService',
         ),
-        'MaxMind\\Exception\\' =>
+        'MaxMind\\Exception\\' => 
         array (
             0 => __DIR__ . '/..' . '/maxmind/web-service-common/src/Exception',
         ),
-        'MaxMind\\Db\\' =>
+        'MaxMind\\Db\\' => 
         array (
             0 => __DIR__ . '/..' . '/maxmind-db/reader/src/MaxMind/Db',
         ),
-        'MatthiasMullie\\PathConverter\\' =>
+        'MatthiasMullie\\PathConverter\\' => 
         array (
             0 => __DIR__ . '/..' . '/matthiasmullie/path-converter/src',
         ),
-        'MatthiasMullie\\Minify\\' =>
+        'MatthiasMullie\\Minify\\' => 
         array (
             0 => __DIR__ . '/..' . '/matthiasmullie/minify/src',
         ),
-        'Matrix\\' =>
+        'Matrix\\' => 
         array (
             0 => __DIR__ . '/..' . '/markbaker/matrix/classes/src',
         ),
-        'Karriere\\PdfMerge\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/karriere/pdf-merge/src',
-        ),
-        'JmesPath\\' =>
+        'JmesPath\\' => 
         array (
             0 => __DIR__ . '/..' . '/mtdowling/jmespath.php/src',
         ),
-        'Hubspot\\Tests\\' =>
+        'Hubspot\\Tests\\' => 
         array (
             0 => __DIR__ . '/..' . '/hubspot/api-client/tests',
         ),
-        'HubSpot\\Client\\' =>
+        'HubSpot\\Client\\' => 
         array (
             0 => __DIR__ . '/..' . '/hubspot/api-client/codegen',
         ),
-        'HubSpot\\' =>
+        'HubSpot\\' => 
         array (
             0 => __DIR__ . '/..' . '/hubspot/api-client/lib',
         ),
-        'Http\\Promise\\' =>
+        'Http\\Promise\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/promise/src',
         ),
-        'Http\\Message\\MultipartStream\\' =>
+        'Http\\Message\\MultipartStream\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/multipart-stream-builder/src',
         ),
-        'Http\\Discovery\\' =>
+        'Http\\Discovery\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/discovery/src',
         ),
-        'Http\\Client\\' =>
+        'Http\\Client\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/httplug/src',
         ),
-        'Http\\Adapter\\Guzzle7\\' =>
+        'Http\\Adapter\\Guzzle7\\' => 
         array (
             0 => __DIR__ . '/..' . '/php-http/guzzle7-adapter/src',
         ),
-        'GuzzleHttp\\Psr7\\' =>
+        'GuzzleHttp\\Psr7\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' =>
+        'GuzzleHttp\\Promise\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GuzzleHttp\\' =>
+        'GuzzleHttp\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
-        'GeoIp2\\' =>
+        'GeoIp2\\' => 
         array (
             0 => __DIR__ . '/..' . '/geoip2/geoip2/src',
         ),
-        'Facebook\\' =>
+        'Facebook\\' => 
         array (
             0 => __DIR__ . '/..' . '/joelbutcher/facebook-graph-sdk/src',
         ),
-        'Doctrine\\Instantiator\\' =>
+        'Doctrine\\Instantiator\\' => 
         array (
             0 => __DIR__ . '/..' . '/doctrine/instantiator/src/Doctrine/Instantiator',
         ),
-        'Detection\\' =>
+        'Detection\\' => 
         array (
             0 => __DIR__ . '/..' . '/mobiledetect/mobiledetectlib/src',
         ),
-        'DeepCopy\\' =>
+        'DeepCopy\\' => 
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
-        'Ddeboer\\Vatin\\' =>
+        'Ddeboer\\Vatin\\' => 
         array (
             0 => __DIR__ . '/..' . '/ddeboer/vatin/src',
         ),
-        'Composer\\Pcre\\' =>
+        'Composer\\Pcre\\' => 
         array (
             0 => __DIR__ . '/..' . '/composer/pcre/src',
         ),
-        'Composer\\CaBundle\\' =>
+        'Composer\\CaBundle\\' => 
         array (
             0 => __DIR__ . '/..' . '/composer/ca-bundle/src',
         ),
-        'Complex\\' =>
+        'Complex\\' => 
         array (
             0 => __DIR__ . '/..' . '/markbaker/complex/classes/src',
         ),
-        'Com\\Tecnick\\Unicode\\Data\\' =>
+        'Com\\Tecnick\\Unicode\\Data\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-unicode-data/src',
         ),
-        'Com\\Tecnick\\Unicode\\' =>
+        'Com\\Tecnick\\Unicode\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-unicode/src',
         ),
-        'Com\\Tecnick\\Pdf\\Sign\\' =>
+        'Com\\Tecnick\\Pdf\\Sign\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-sign/src',
         ),
-        'Com\\Tecnick\\Pdf\\Parser\\' =>
+        'Com\\Tecnick\\Pdf\\Parser\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-parser/src',
         ),
-        'Com\\Tecnick\\Pdf\\Page\\' =>
+        'Com\\Tecnick\\Pdf\\Page\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-page/src',
         ),
-        'Com\\Tecnick\\Pdf\\Image\\' =>
+        'Com\\Tecnick\\Pdf\\Image\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-image/src',
         ),
-        'Com\\Tecnick\\Pdf\\Graph\\' =>
+        'Com\\Tecnick\\Pdf\\Graph\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-graph/src',
         ),
-        'Com\\Tecnick\\Pdf\\Font\\' =>
+        'Com\\Tecnick\\Pdf\\Font\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-font/src',
         ),
-        'Com\\Tecnick\\Pdf\\Filter\\' =>
+        'Com\\Tecnick\\Pdf\\Filter\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-filter/src',
         ),
-        'Com\\Tecnick\\Pdf\\Encrypt\\' =>
+        'Com\\Tecnick\\Pdf\\Encrypt\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf-encrypt/src',
         ),
-        'Com\\Tecnick\\Pdf\\' =>
+        'Com\\Tecnick\\Pdf\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-pdf/src',
         ),
-        'Com\\Tecnick\\File\\' =>
+        'Com\\Tecnick\\File\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-file/src',
         ),
-        'Com\\Tecnick\\Color\\' =>
+        'Com\\Tecnick\\Color\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-color/src',
         ),
-        'Com\\Tecnick\\Barcode\\' =>
+        'Com\\Tecnick\\Barcode\\' => 
         array (
             0 => __DIR__ . '/..' . '/tecnickcom/tc-lib-barcode/src',
         ),
-        'Brevo\\Client\\' =>
+        'Brevo\\Client\\' => 
         array (
             0 => __DIR__ . '/..' . '/getbrevo/brevo-php/lib',
         ),
-        'Aws\\' =>
+        'Aws\\' => 
         array (
             0 => __DIR__ . '/..' . '/aws/aws-sdk-php/src',
         ),
-        'Amnuts\\' =>
+        'Amnuts\\' => 
         array (
             0 => __DIR__ . '/..' . '/amnuts/opcache-gui/src',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'H' =>
+        'H' => 
         array (
-            'HTMLPurifier' =>
+            'HTMLPurifier' => 
             array (
                 0 => __DIR__ . '/..' . '/ezyang/htmlpurifier/library',
             ),
@@ -463,10 +455,6 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
         'AWS\\CRT\\Options' => __DIR__ . '/..' . '/aws/aws-crt-php/src/AWS/CRT/Options.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'Datamatrix' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/barcodes/datamatrix.php',
-        'FPDF' => __DIR__ . '/..' . '/karriere/pdf-merge/tcpi/tcpdi.php',
-        'FPDF_TPL' => __DIR__ . '/..' . '/karriere/pdf-merge/tcpi/fpdf_tpl.php',
-        'PDF417' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/barcodes/pdf417.php',
         'PHPUnit\\Exception' => __DIR__ . '/..' . '/phpunit/phpunit/src/Exception.php',
         'PHPUnit\\Framework\\ActualValueIsNotAnObjectException' => __DIR__ . '/..' . '/phpunit/phpunit/src/Framework/Exception/ActualValueIsNotAnObjectException.php',
         'PHPUnit\\Framework\\Assert' => __DIR__ . '/..' . '/phpunit/phpunit/src/Framework/Assert.php',
@@ -889,7 +877,6 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
         'PharIo\\Version\\VersionConstraintValue' => __DIR__ . '/..' . '/phar-io/version/src/VersionConstraintValue.php',
         'PharIo\\Version\\VersionNumber' => __DIR__ . '/..' . '/phar-io/version/src/VersionNumber.php',
         'PhpToken' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/PhpToken.php',
-        'QRcode' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/barcodes/qrcode.php',
         'SebastianBergmann\\CliParser\\AmbiguousOptionException' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/AmbiguousOptionException.php',
         'SebastianBergmann\\CliParser\\Exception' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/Exception.php',
         'SebastianBergmann\\CliParser\\OptionDoesNotAllowArgumentException' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/OptionDoesNotAllowArgumentException.php',
@@ -1091,16 +1078,6 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
         'SebastianBergmann\\Type\\VoidType' => __DIR__ . '/..' . '/sebastian/type/src/type/VoidType.php',
         'SebastianBergmann\\Version' => __DIR__ . '/..' . '/sebastian/version/src/Version.php',
         'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
-        'TCPDF' => __DIR__ . '/..' . '/tecnickcom/tcpdf/tcpdf.php',
-        'TCPDF2DBarcode' => __DIR__ . '/..' . '/tecnickcom/tcpdf/tcpdf_barcodes_2d.php',
-        'TCPDFBarcode' => __DIR__ . '/..' . '/tecnickcom/tcpdf/tcpdf_barcodes_1d.php',
-        'TCPDF_COLORS' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_colors.php',
-        'TCPDF_FILTERS' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_filters.php',
-        'TCPDF_FONTS' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_fonts.php',
-        'TCPDF_FONT_DATA' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_font_data.php',
-        'TCPDF_IMAGES' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_images.php',
-        'TCPDF_STATIC' => __DIR__ . '/..' . '/tecnickcom/tcpdf/include/tcpdf_static.php',
-        'TCPDI' => __DIR__ . '/..' . '/karriere/pdf-merge/tcpi/tcpdi.php',
         'TheSeer\\Tokenizer\\Exception' => __DIR__ . '/..' . '/theseer/tokenizer/src/Exception.php',
         'TheSeer\\Tokenizer\\NamespaceUri' => __DIR__ . '/..' . '/theseer/tokenizer/src/NamespaceUri.php',
         'TheSeer\\Tokenizer\\NamespaceUriException' => __DIR__ . '/..' . '/theseer/tokenizer/src/NamespaceUriException.php',
@@ -1129,7 +1106,6 @@ class ComposerStaticInit94305569a9f8eb7128fa7ff248d5901e
         'soapclient' => __DIR__ . '/..' . '/econea/nusoap/src/nusoap.php',
         'soapclientmime' => __DIR__ . '/..' . '/econea/nusoap/src/nusoapmime.php',
         'soapval' => __DIR__ . '/..' . '/econea/nusoap/src/nusoap.php',
-        'tcpdi_parser' => __DIR__ . '/..' . '/karriere/pdf-merge/tcpi/tcpdi_parser.php',
         'wsdl' => __DIR__ . '/..' . '/econea/nusoap/src/nusoap.php',
         'wsdlcache' => __DIR__ . '/..' . '/econea/nusoap/src/nusoap.php',
     );

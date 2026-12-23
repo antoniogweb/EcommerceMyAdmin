@@ -36,7 +36,6 @@ return array(
     'MatthiasMullie\\PathConverter\\' => array($vendorDir . '/matthiasmullie/path-converter/src'),
     'MatthiasMullie\\Minify\\' => array($vendorDir . '/matthiasmullie/minify/src'),
     'Matrix\\' => array($vendorDir . '/markbaker/matrix/classes/src'),
-    'Karriere\\PdfMerge\\' => array($vendorDir . '/karriere/pdf-merge/src'),
     'JmesPath\\' => array($vendorDir . '/mtdowling/jmespath.php/src'),
     'Hubspot\\Tests\\' => array($vendorDir . '/hubspot/api-client/tests'),
     'HubSpot\\Client\\' => array($vendorDir . '/hubspot/api-client/codegen'),
