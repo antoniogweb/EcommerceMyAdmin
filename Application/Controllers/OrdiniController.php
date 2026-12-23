@@ -385,24 +385,24 @@ class OrdiniController extends BaseController {
 		}
 		
 		if ($this->viewArgs['dal'] != "tutti")
-			$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_creazione, '%Y-%m-%d') >= ?",array(getIsoDate($this->viewArgs['dal']))));
+			$this->m[$this->modelName]->sWhere(array("data_creazione >= ?",array(getIsoDate($this->viewArgs['dal']))));
 		
 		if ($this->viewArgs['al'] != "tutti")
-			$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_creazione, '%Y-%m-%d') <= ?",array(getIsoDate($this->viewArgs['al']))));
+			$this->m[$this->modelName]->sWhere(array("data_creazione < DATE_ADD(?, INTERVAL 1 DAY)",array(getIsoDate($this->viewArgs['al']))));
 		
 		if (v("mostra_date_pagamento_annullamento_in_elenco"))
 		{
 			if ($this->viewArgs['dalp'] != "tutti")
-				$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_pagamento, '%Y-%m-%d') >= ?",array(getIsoDate($this->viewArgs['dalp']))));
+				$this->m[$this->modelName]->sWhere(array("data_pagamento >= ?",array(getIsoDate($this->viewArgs['dalp']))));
 		
 			if ($this->viewArgs['alp'] != "tutti")
-				$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_pagamento, '%Y-%m-%d') <= ?",array(getIsoDate($this->viewArgs['alp']))));
+				$this->m[$this->modelName]->sWhere(array("data_pagamento < DATE_ADD(?, INTERVAL 1 DAY)",array(getIsoDate($this->viewArgs['alp']))));
 			
 			if ($this->viewArgs['dalr'] != "tutti")
-				$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_rimborso, '%Y-%m-%d') >= ?",array(getIsoDate($this->viewArgs['dalr']))));
+				$this->m[$this->modelName]->sWhere(array("data_rimborso >= ?",array(getIsoDate($this->viewArgs['dalr']))));
 		
 			if ($this->viewArgs['alr'] != "tutti")
-				$this->m[$this->modelName]->sWhere(array("DATE_FORMAT(data_rimborso, '%Y-%m-%d') <= ?",array(getIsoDate($this->viewArgs['alr']))));
+				$this->m[$this->modelName]->sWhere(array("data_rimborso < DATE_ADD(?, INTERVAL 1 DAY)",array(getIsoDate($this->viewArgs['alr']))));
 		}
 		
 		$this->m[$this->modelName]->setDalAlWhereClause($this->viewArgs['dalc'], $this->viewArgs['alc'], 'data_consegna');
