@@ -107,6 +107,8 @@ class OrdiniController extends BaseController {
 	
 	protected $orderByOrdiniMain = "orders.data_creazione desc,orders.id_o desc";
 	
+	public $splitQueryInRenderView = true;
+	
 	public static $selectFiltroTipo = array(
 		"tutti"		=>	"Tipo cliente",
 		"privato"	=>	"Privato",
