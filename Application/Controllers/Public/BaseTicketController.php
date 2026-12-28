@@ -20,6 +20,10 @@
 // You should have received a copy of the GNU General Public License
 // along with EcommerceMyAdmin.  If not, see <http://www.gnu.org/licenses/>.
 
+header("X-Robots-Tag: noindex, nofollow, noarchive");
+header("Referrer-Policy: no-referrer");
+header("Cache-Control: private, no-store");
+
 if (!defined('EG')) die('Direct access not allowed!');
 
 class BaseTicketController extends BaseController

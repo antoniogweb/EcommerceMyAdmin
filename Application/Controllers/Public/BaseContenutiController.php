@@ -2641,6 +2641,7 @@ class BaseContenutiController extends BaseController
 	{
 		header("X-Robots-Tag: noindex, nofollow, noarchive");
 		header("Referrer-Policy: no-referrer");
+		header("Cache-Control: private, no-store");
 		
 		if (isset($_GET["codice_lista"]))
 			$codice = (string)$_GET["codice_lista"];

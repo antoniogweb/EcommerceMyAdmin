@@ -1073,6 +1073,10 @@ class BaseBaseController extends Controller
 		if (!v("abilita_feedback"))
 			return;
 		
+		header("X-Robots-Tag: noindex, nofollow, noarchive");
+		header("Referrer-Policy: no-referrer");
+		header("Cache-Control: private, no-store");
+		
 		if( !session_id() )
 			session_start();
 		

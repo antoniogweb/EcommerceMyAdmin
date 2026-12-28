@@ -22,6 +22,7 @@
 
 header("X-Robots-Tag: noindex, nofollow, noarchive");
 header("Referrer-Policy: no-referrer");
+header("Cache-Control: private, no-store");
 
 if (!defined('EG')) die('Direct access not allowed!');
 
