@@ -1,4 +1,4 @@
-/*! UIkit 3.25.31 | https://www.getuikit.com | (c) 2014 - 2026 YOOtheme | MIT License */
+/*! UIkit 3.25.34 | https://www.getuikit.com | (c) 2014 - 2026 YOOtheme | MIT License */
 
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
@@ -162,8 +162,8 @@
         dimensions.height ? maxDimensions.height / dimensions.height : 0
       );
       return {
-        width: Math.round(dimensions.width * scale),
-        height: Math.round(dimensions.height * scale)
+        width: Math.ceil(dimensions.width * scale),
+        height: Math.ceil(dimensions.height * scale)
       };
     }
     const Dimensions = { cover: cover$1 };
@@ -3309,8 +3309,8 @@
         {
           // iOS workaround for slider stopping if swiping fast
           // https://bugs.webkit.org/show_bug.cgi?id=184251
+          // Registered on the root, iOS ignores it on the list while its `transform` transitions
           name: pointerMove,
-          el: ({ list }) => list,
           handler: noop,
           ...pointerOptions
         }
@@ -3421,7 +3421,7 @@
       return Math.atan2(Math.abs(pos2.y - pos1.y), Math.abs(pos2.x - pos1.x)) * 180 / Math.PI;
     }
 
-    var VERSION = '3.25.31';
+    var VERSION = '3.25.34';
 
     function initWatches(instance) {
       instance._watches = [];
@@ -5116,7 +5116,7 @@
       for (const prop2 of bgProps) {
         const attr = prop2 === "bgy" ? "height" : "width";
         const overflow = dim[attr] - dimEl[attr];
-        positions[prop2] = `max(${getBackgroundPos(el, prop2)},-${overflow}px) + ${positions[prop2]}`;
+        positions[prop2] = `max(${getBackgroundPos(el, prop2)},${-overflow}px) + ${positions[prop2]}`;
       }
       const fn = setBackgroundPosFn(bgProps, positions, props2);
       return (css2, percent) => {
@@ -5458,9 +5458,8 @@
         show(duration, percent = 0, linear) {
           const timing = linear ? "linear" : easing;
           duration -= Math.round(duration * clamp(percent, -1, 1));
-          css(list, "transitionProperty", "none");
+          this.cancel();
           this.translate(percent);
-          css(list, "transitionProperty", "");
           percent = prev ? percent : clamp(percent, 0, 1);
           triggerUpdate(this.getItemIn(), "itemin", { percent, duration, timing, dir });
           prev && triggerUpdate(this.getItemIn(true), "itemout", {
@@ -5478,13 +5477,16 @@
           return promise;
         },
         cancel() {
-          return Transition.cancel(list);
+          const promise2 = Transition.cancel(list);
+          css(list, "transitionProperty", "none");
+          list.offsetHeight;
+          css(list, "transitionProperty", "");
+          return promise2;
         },
         reset() {
           css(list, "transform", "");
         },
-        async forward(duration, percent = this.percent()) {
-          await this.cancel();
+        forward(duration, percent = this.percent()) {
           return this.show(duration, percent, true);
         },
         translate(percent) {
@@ -6834,10 +6836,14 @@
             "aria-expanded": active,
             "aria-disabled": !this.collapsible && activeItems.length < 2 && active
           });
-          attr(content, { role: "region", "aria-labelledby": toggle.id });
           if (isTag(content, "ul")) {
-            attr(children(content), "role", "presentation");
+            if (!content.hasAttribute("role")) {
+              attr(content, "role", "list");
+            }
+          } else {
+            attr(content, "role", "region");
           }
+          attr(content, "aria-labelledby", toggle.id);
         }
       },
       methods: {
@@ -10054,11 +10060,13 @@
               return;
             }
             const link = e.target.closest("a[href]");
-            const isButtonLike = isSameSiteAnchor(link) && (!link.hash || matches(this.target, link.hash));
-            if (this._preventClick || isButtonLike || link && !this.isToggled(this.target)) {
+            const sameSite = isSameSiteAnchor(link);
+            const isButtonLike = sameSite && (!link.hash || matches(this.target, link.hash));
+            const leavesPage = link && !sameSite;
+            if (this._preventClick || isButtonLike || leavesPage && !this.isToggled(this.target)) {
               e.preventDefault();
             }
-            if (!this._preventClick && includes(this.mode, "click") && (!link || isButtonLike || e.defaultPrevented)) {
+            if (!this._preventClick && includes(this.mode, "click") && (!leavesPage || e.defaultPrevented)) {
               this.toggle();
             }
           }
