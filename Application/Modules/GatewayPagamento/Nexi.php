@@ -163,7 +163,7 @@ class Nexi
 		
 		$this->statoNotifica .= "[From:" . $hostname . "|" . $_SERVER ['REMOTE_ADDR'] . "]REQUEST Vars Received:\n";
 		
-		$arrayValoriNoLog = array("mail", "cognome", "pan", "brand", "nome");
+		$arrayValoriNoLog = array("mail", "cognome", "pan", "brand", "nome", "scadenza_pan", "mac", "banca_token");
 		
 		foreach ( $_REQUEST as $key => $value ) {
 			if (in_array($key, $arrayValoriNoLog))
