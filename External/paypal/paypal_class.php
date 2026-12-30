@@ -244,7 +244,7 @@ class paypal_class {
 			// Log the POST variables
 		$this->ipn_status .= "[From:" . $hostname . "|" . $_SERVER ['REMOTE_ADDR'] . "]IPN POST Vars Received By Paypal_IPN Response API:\n";
 		
-		$arrayValoriNoLog = array("last_name", "payer_email", "address_city", "address_name", "first_name", "address_zip", "address_street");
+		$arrayValoriNoLog = array("last_name", "payer_email", "address_city", "address_name", "first_name", "address_zip", "address_street", "payer_id", "address_state", "verify_sign", "custom", "transaction_subject", "item_number");
 		
 		foreach ( $this->ipn_data as $key => $value ) {
 			if (in_array($key, $arrayValoriNoLog))
