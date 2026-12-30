@@ -35,6 +35,7 @@ $options = getopt(null, array(
 	"giorni::",
 	"numero_ip_stessa_rete::",
 	"forza_solo_check_rete::",
+	"forza_solo_check_bot::",
 	"limit::",
 	"nazioni::",
 	"numero::",
@@ -75,12 +76,13 @@ if ($params["azione"] == "check-numero-query")
 	$blocca = isset($params["blocca"]) ? true : false;
 	$numero_ip_stessa_rete = $params["numero_ip_stessa_rete"] ?? 30;
 	$forza_solo_check_rete = isset($params["forza_solo_check_rete"]) ? true : false;
+	$forza_solo_check_bot = isset($params["forza_solo_check_bot"]) ? true : false;
 	$throttle = isset($params["throttle"]) ? true : false;
 	$testoThrottle = $throttle ? "Throttle: " : "";
 	
 	$log->writeString($testoThrottle. "INIZIO CHECK NUMERO QUERY");
 	
-	$conteggio = ConteggioqueryModel::numeroQuery($query, $secondi, $numero_ip_stessa_rete, $forza_solo_check_rete);
+	$conteggio = ConteggioqueryModel::numeroQuery($query, $secondi, $numero_ip_stessa_rete, $forza_solo_check_rete, $forza_solo_check_bot);
 	
 	arsort($conteggio);
 	

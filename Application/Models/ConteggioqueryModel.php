@@ -416,7 +416,7 @@ class ConteggioqueryModel extends GenericModel
 		return $resIp + $resRange;
 	}
 	
-	public static function numeroQuery($soglia = 1000, $secondi = 60, $numeroIpStessarete = 30, $forzaCheckSoloRete = false)
+	public static function numeroQuery($soglia = 1000, $secondi = 60, $numeroIpStessarete = 30, $forzaCheckSoloRete = false, $forzaCheckSoloBot = false)
 	{
 		if (self::salvaSuFile())
 			return self::numeroDaFile($soglia, $secondi, $numeroIpStessarete);
@@ -438,9 +438,6 @@ class ConteggioqueryModel extends GenericModel
 		
 		$resIp = self::rimuoviWhiteList($resIp);
 		
-		if ($forzaCheckSoloRete)
-			$resIp = [];
-		
 		// Cerca range
 		$resRange = $cq->clear()->select("SUM(numero) as numero_query,count(distinct ip) as numero_ip,substring_index( ip, '.', 3 ) as subip")->aWhere(array(
 			"gte"	=>	array(
@@ -451,6 +448,12 @@ class ConteggioqueryModel extends GenericModel
 		->groupBy("subip having numero_ip >= ".(int)$numeroIpStessarete." && numero_query > ".(int)$soglia)->toList("aggregate.subip", "aggregate.numero_query")->send();
 		
 		$resBot = self::numeroQueryBot($soglia, $secondi);
+		
+		if ($forzaCheckSoloRete)
+			$resIp = $resBot = [];
+		
+		if ($forzaCheckSoloBot)
+			$resIp = $resRange = [];
 		
 		return $resIp + $resRange + $resBot;
 	}
