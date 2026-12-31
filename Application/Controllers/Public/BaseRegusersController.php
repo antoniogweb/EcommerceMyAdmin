@@ -538,7 +538,9 @@ class BaseRegusersController extends BaseController
 		// Richiedi una sessione registrata e autenticata su Brofer.
 		if (!isset($this->s['registered']->status['status']) || $this->s['registered']->status['status'] !== 'logged')
 		{
-			$this->redirect("regusers/login");
+			$redirect = v("sso_redirect_after_login") ? "?redirect=".v("sso_redirect_after_login") : "";
+			
+			$this->redirect("regusers/login$redirect");
 			return;
 		}
 

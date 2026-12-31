@@ -513,6 +513,7 @@ class VariabiliModel extends GenericModel {
 		"sso_token_variable_name"	=>	"token", // name of the token variable in the query string for SSO
 		"sso_state_variable_name"	=>	"state", // name of the state variable in the query string for SSO
 		"sso_redirect_url_after_token_creation"	=>	"", // redirect URL after SSO creation
+		"sso_redirect_after_login"	=>	"", // query string variable to allow the CMS to install the logic to redirect the user externally after login
 		## UTENTI ##
 		"elimina_account_ad_ordine_se_parcheggiato"	=>	0, // se impostato ad 1, all'ordine il sistema controlla che non sia un account bloccante e in caso lo cancella
 		"permetti_sempre_eliminazione_account_backend"=>	0, // se impostato a 1, utilizza deleteAccount se non può eliminare il cliente
